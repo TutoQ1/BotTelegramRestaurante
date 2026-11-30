@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 using Entidades;
 
 namespace Logica
@@ -21,7 +22,7 @@ namespace Logica
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("🍽 MENÚ\nSelecciona el plato que deseas:");
             foreach (Plato plato in menu.Platos)
-                sb.AppendLine("🔹 " + plato.Opcion + ") " + plato.Nombre + " - " + plato.Minutos + " min");
+                sb.AppendLine("🔹 " + plato.Opcion + ") " + plato.Nombre + " - " + plato.Minutos + " min - $" + plato.Precio.ToString("N0"));
             sb.AppendLine();
             sb.AppendLine("\nPulsa A, B, C o D para agregar platos.\nPuedes elegir varios y confirmarlos todos juntos.");
             return sb.ToString();
@@ -38,11 +39,13 @@ namespace Logica
             int numero = 1;
             foreach (Plato plato in platos)
             {
-                sb.AppendLine(numero + ". 🍽 " + plato.Nombre + " - " + plato.Minutos + " min");
+                sb.AppendLine(numero + ". 🍽 " + plato.Nombre + " - " + plato.Minutos + " min - $" + plato.Precio.ToString("N0"));
                 numero++;
             }
             sb.AppendLine();
+            decimal total = platos.Sum(p => p.Precio);
             sb.AppendLine("Total de platos: " + platos.Count);
+            sb.AppendLine("Total: $" + total.ToString("N0"));
             sb.AppendLine("\nPuedes elegir más platos (A, B, C o D) antes de confirmar.");
             sb.AppendLine("Pulsa ✅ Confirmar pedido cuando termines.");
             sb.Append("Aún no se ha registrado ningún pedido.");
@@ -68,7 +71,8 @@ namespace Logica
             if (pedidos.Count == 0) return "No tienes platos seleccionados. 🍽 Pulsa Menú para elegir.";
             StringBuilder sb = new StringBuilder("✅ ¡Tus pedidos fueron registrados!\n\n");
             foreach (Pedido pedido in pedidos)
-                sb.AppendLine("Pedido #" + pedido.Id + " - " + pedido.NombrePlato + " (" + pedido.Minutos + " min)");
+                sb.AppendLine("Pedido #" + pedido.Id + " - " + pedido.NombrePlato + " (" + pedido.Minutos + " min) - $" + pedido.PrecioUnitario.ToString("N0"));
+            if (pedidos.Count > 0) sb.AppendLine("\nTotal de la compra: $" + pedidos.Sum(p => p.PrecioUnitario).ToString("N0"));
             sb.AppendLine("\nTe avisaré cuando cada pedido esté listo.");
             return sb.ToString();
         }
@@ -95,7 +99,7 @@ namespace Logica
         public static string PedidoListo(Pedido pedido)
         {
             return "🔔 ¡" + pedido.NombreCliente + ", tu pedido #" + pedido.Id + " (" + pedido.NombrePlato + ") está listo!\n" +
-                   "Puedes pasar a recogerlo. ¡Buen provecho!";
+                   "Puedes pasar a recogerlo en la caja registradora. ¡Buen provecho!";
         }
 
         public static string PedidoCanceladoPorElRestaurante(Pedido pedido)

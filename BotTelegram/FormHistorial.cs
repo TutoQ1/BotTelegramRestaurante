@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -167,6 +167,8 @@ namespace BotTelegram
             dgv.Columns.Add("id", "N°");
             dgv.Columns.Add("cliente", "Cliente");
             dgv.Columns.Add("plato", "Plato");
+            dgv.Columns.Add("grupo", "Grupo");
+            dgv.Columns.Add("precio", "Precio");
             dgv.Columns.Add("minutos", "Minutos");
             dgv.Columns.Add("fecha", "Fecha y hora");
             dgv.Columns.Add("estado", "Estado");
@@ -175,7 +177,9 @@ namespace BotTelegram
             dgv.Columns[2].FillWeight = 99;
             dgv.Columns[3].FillWeight = 48;
             dgv.Columns[4].FillWeight = 112;
-            dgv.Columns[5].FillWeight = 112;
+            dgv.Columns[5].FillWeight = 48;
+            dgv.Columns[6].FillWeight = 112;
+            dgv.Columns[7].FillWeight = 112;
             dgv.CellPainting += Principal.PintarEstadoGrid;
             bordeTabla.Controls.Add(dgv);
             zonaTabla.Controls.Add(bordeTabla);
@@ -236,7 +240,7 @@ namespace BotTelegram
             int seleccion = -1;
             foreach (Pedido p in pedidos)
             {
-                int fila = dgv.Rows.Add(p.Id, p.NombreCliente, p.NombrePlato, p.Minutos,
+                int fila = dgv.Rows.Add(p.Id, p.NombreCliente, p.NombrePlato, p.GrupoId.Substring(0, Math.Min(8, p.GrupoId.Length)), p.PrecioUnitario.ToString("C0"), p.Minutos,
                     p.HoraPedido.ToString("dd/MM/yyyy HH:mm:ss"), Textos.DeEstado(p));
                 if (p.Id == idSeleccionado) seleccion = fila;
             }
@@ -246,6 +250,24 @@ namespace BotTelegram
 
             lblCantidad.Text = pedidos.Count + (pedidos.Count == 1 ? " pedido" : " pedidos");
             MostrarResumen(new ResumenHistorial(pedidos));
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // FormHistorial
+            // 
+            this.ClientSize = new System.Drawing.Size(284, 261);
+            this.Name = "FormHistorial";
+            this.Load += new System.EventHandler(this.FormHistorial_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void FormHistorial_Load(object sender, EventArgs e)
+        {
+
         }
 
         private void MostrarResumen(ResumenHistorial resumen)

@@ -110,6 +110,7 @@
     <Compile Include="ConexionPostgres.cs" />
     <Compile Include="FormatoArchivo.cs" />
     <Compile Include="NotificacionRepositorioPostgres.cs" />
+    <Compile Include="MigracionPostgres.cs" />
     <Compile Include="PedidoRepositorio.cs" />
     <Compile Include="PedidoRepositorioPostgres.cs" />
     <Compile Include="PlatoRepositorioPostgres.cs" />

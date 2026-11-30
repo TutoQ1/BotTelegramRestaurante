@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Entidades;
@@ -32,10 +32,10 @@ namespace Logica
         {
             return new MenuRestaurante(new[]
             {
-                new Plato("A", "Hamburguesa", 1),
-                new Plato("B", "Perro caliente", 6),
-                new Plato("C", "Pizza", 7),
-                new Plato("D", "Ensalada", 3)
+                new Plato("A", "Hamburguesa", 1, 18000m),
+                new Plato("B", "Perro caliente", 6, 12000m),
+                new Plato("C", "Pizza", 7, 20000m),
+                new Plato("D", "Ensalada", 3, 14000m)
             });
         }
 

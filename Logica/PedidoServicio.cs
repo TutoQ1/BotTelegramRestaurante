@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Entidades;
@@ -40,6 +40,15 @@ namespace Logica
             lock (candado)
             {
                 return pedidos.ToList();
+            }
+        }
+
+        public decimal ObtenerTotalGrupo(string grupoId)
+        {
+            lock (candado)
+            {
+                return pedidos.Where(p => p.GrupoId == grupoId && !p.Cancelado)
+                              .Sum(p => p.PrecioUnitario);
             }
         }
 
@@ -182,9 +191,11 @@ namespace Logica
 
                 List<Pedido> nuevos = new List<Pedido>();
                 DateTime ahora = DateTime.Now;
+                string grupoId = Guid.NewGuid().ToString("N");
                 foreach (Plato plato in platos)
                 {
-                    Pedido guardado = repositorio.Insertar(Pedido.Crear(0, chatId, nombreCliente, plato, ahora));
+                    Pedido guardado = new Pedido(0, chatId, nombreCliente, plato.Opcion, plato.Nombre, plato.Minutos, ahora, ahora.AddMinutes(plato.Minutos), false, false, plato.Precio, grupoId);
+                    guardado = repositorio.Insertar(guardado);
                     pedidos.Add(guardado);
                     nuevos.Add(guardado);
                 }

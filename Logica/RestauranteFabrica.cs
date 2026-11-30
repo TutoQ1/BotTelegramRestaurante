@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Datos;
 using Entidades.Contratos;
 using Logica.Comandos;
@@ -26,6 +26,7 @@ namespace Logica
 
         private static RestauranteControlador Armar()
         {
+            MigracionPostgres.Ejecutar();
             Bitacora bitacora = new Bitacora();
 
             MenuRestaurante menu = MenuRestaurante.DesdeRepositorio(new PlatoRepositorioPostgres());

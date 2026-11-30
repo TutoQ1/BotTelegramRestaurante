@@ -35,6 +35,7 @@ create table if not exists platos (
     opcion  text    primary key,
     nombre  text    not null unique,
     minutos integer not null check (minutos > 0),
+    precio numeric(12,2) not null default 0 check (precio >= 0),
     activo  boolean not null default true,
     orden   integer not null default 0
 );
@@ -58,6 +59,8 @@ create table if not exists pedidos (
     opcion         text      not null references platos (opcion),
     plato_nombre   text      not null,
     minutos        integer   not null check (minutos > 0),
+    precio_unitario numeric(12,2) not null default 0 check (precio_unitario >= 0),
+    grupo_id      uuid      not null,
     hora_pedido    timestamp not null,
     hora_listo     timestamp not null,
     notificado_en  timestamp,
@@ -87,6 +90,8 @@ create index if not exists ix_pedidos_pendientes_chat
     where notificado_en is null and cancelado_en is null;
 
 -- Historial: orden descendente por fecha.
+create index if not exists ix_pedidos_grupo on pedidos (grupo_id);
+
 create index if not exists ix_pedidos_historial
     on pedidos (hora_pedido desc);
 
