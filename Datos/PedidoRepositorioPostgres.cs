@@ -22,7 +22,8 @@ select p.id,
        p.hora_pedido,
        p.hora_listo,
        (p.notificado_en is not null) as notificado,
-       (p.cancelado_en is not null)  as cancelado
+       (p.cancelado_en is not null)  as cancelado,
+       p.precio_unitario, p.grupo_id::text
 from pedidos p";
 
         public List<Pedido> Cargar()
@@ -44,9 +45,9 @@ from pedidos p";
         {
             const string sql = @"
 insert into pedidos (chat_id, cliente_nombre, opcion, plato_nombre, minutos,
-                     hora_pedido, hora_listo, notificado_en, cancelado_en)
+                     hora_pedido, hora_listo, notificado_en, cancelado_en, precio_unitario, grupo_id)
 values (@chat_id, @cliente_nombre, @opcion, @plato_nombre, @minutos,
-        @hora_pedido, @hora_listo, @notificado_en, @cancelado_en)
+        @hora_pedido, @hora_listo, @notificado_en, @cancelado_en, @precio_unitario, @grupo_id)
 returning id;";
 
             using (NpgsqlConnection conexion = ConexionPostgres.Abrir())
@@ -63,12 +64,14 @@ returning id;";
                     pedido.Notificado ? (DateTime?)DateTime.Now : null);
                 SqlPostgres.AgregarFecha(comando.Parameters, "cancelado_en",
                     pedido.Cancelado ? (DateTime?)DateTime.Now : null);
+                comando.Parameters.AddWithValue("precio_unitario", pedido.PrecioUnitario);
+                comando.Parameters.AddWithValue("grupo_id", Guid.Parse(pedido.GrupoId));
 
                 int id = Convert.ToInt32(comando.ExecuteScalar());
 
                 return new Pedido(id, pedido.ChatId, pedido.NombreCliente, pedido.Opcion, pedido.NombrePlato,
                                   pedido.Minutos, pedido.HoraPedido, pedido.HoraListo,
-                                  pedido.Notificado, pedido.Cancelado);
+                                  pedido.Notificado, pedido.Cancelado, pedido.PrecioUnitario, pedido.GrupoId);
             }
         }
 
@@ -108,7 +111,9 @@ update pedidos
                 lector.GetDateTime(6),
                 lector.GetDateTime(7),
                 lector.GetBoolean(8),
-                lector.GetBoolean(9));
+                lector.GetBoolean(9),
+                lector.GetDecimal(10),
+                lector.GetString(11));
         }
     }
 }

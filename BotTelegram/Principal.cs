@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -33,7 +33,7 @@ namespace BotTelegram
         private List<Pedido> pedidosPanel = new List<Pedido>();
 
         private TextBox txtToken, txtLog, txtBuscar;
-        private Button btnIniciar, btnDetener, btnListo, btnCancelar, btnHistorial, btnLog, btnMostrarToken;
+        private Button btnIniciar, btnDetener, btnListo, btnCancelar, btnHistorial, btnVentas, btnLog, btnMostrarToken;
         private Label lblEstado, lblDetalleCliente, lblDetallePlato, lblDetalleHora, lblDetalleTiempo,
             lblDetalleEstado, lblSinPedido;
         private Label[] valoresResumen;
@@ -192,14 +192,16 @@ namespace BotTelegram
             btnListo = CrearBoton("✓  Marcar como listo", true);
             btnCancelar = CrearBoton("✕  Cancelar pedido", false);
             btnHistorial = CrearBoton("▥  Ver historial", false);
+            btnVentas = CrearBoton("$  Reporte de ventas", false);
             btnLog = CrearBoton("▤  Registro de actividad  ▾", false);
             btnListo.SetBounds(24, 10, 204, 43);
             btnCancelar.SetBounds(242, 10, 184, 43);
             btnHistorial.SetBounds(440, 10, 160, 43);
+            btnVentas.SetBounds(610, 10, 190, 43);
             btnLog.Size = new Size(240, 43);
             btnLog.Top = 10;
             btnLog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            zonaAcciones.Controls.AddRange(new Control[] { btnListo, btnCancelar, btnHistorial, btnLog });
+            zonaAcciones.Controls.AddRange(new Control[] { btnListo, btnCancelar, btnHistorial, btnVentas, btnLog });
             zonaAcciones.Resize += (s, e) => btnLog.Left = zonaAcciones.ClientSize.Width - btnLog.Width - 24;
 
             panelRegistro = new Panel { Dock = DockStyle.Bottom, Height = 165, BackColor = Color.White, Visible = false, Padding = new Padding(24, 0, 24, 10) };
@@ -429,6 +431,24 @@ namespace BotTelegram
             tabla.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 251, 253);
         }
 
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // Principal
+            // 
+            this.ClientSize = new System.Drawing.Size(284, 261);
+            this.Name = "Principal";
+            this.Load += new System.EventHandler(this.Principal_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void Principal_Load(object sender, EventArgs e)
+        {
+
+        }
+
         internal static void PintarEstadoGrid(object sender, DataGridViewCellPaintingEventArgs e)
         {
             var tabla = (DataGridView)sender;
@@ -466,6 +486,7 @@ namespace BotTelegram
             btnListo.Click += BtnListo_Click;
             btnCancelar.Click += BtnCancelar_Click;
             btnHistorial.Click += (s, e) => new FormHistorial(controlador.Historial).Show(this);
+            btnVentas.Click += (s, e) => new FormVentas(controlador).Show(this);
             btnLog.Click += (s, e) =>
             {
                 panelRegistro.Visible = !panelRegistro.Visible;

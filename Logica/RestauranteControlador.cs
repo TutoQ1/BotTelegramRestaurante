@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Entidades;
 using Entidades.Contratos;
@@ -41,6 +41,11 @@ namespace Logica
         public void DetenerBot()
         {
             bot.Detener();
+        }
+
+        public List<Pedido> ObtenerTodosPedidos()
+        {
+            return pedidos.ObtenerTodos();
         }
 
         public List<Pedido> ObtenerPedidosPanel()

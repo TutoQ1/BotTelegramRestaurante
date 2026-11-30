@@ -12,7 +12,7 @@ namespace Logica.Comandos
             int id;
             if (!int.TryParse(mensaje.Texto.Substring(1), out id)) return "Escribe el número así: #12";
             Pedido pedido = pedidos.CancelarPendienteDeCliente(mensaje.ChatId, id);
-            return pedido == null ? "No se encontró ese pedido pendiente. Revisa el número e inténtalo de nuevo." : "✅ Se canceló tu pedido #" + pedido.Id + " (" + pedido.NombrePlato + ").";
+            return pedido == null ? "No se encontró ese pedido pendiente. Revisa el número e inténtalo de nuevo." : "✅ Se canceló tu pedido #" + pedido.Id + " (" + pedido.NombrePlato + ").\nTotal actualizado de esta compra: $" + pedidos.ObtenerTotalGrupo(pedido.GrupoId).ToString("N0");
         }
     }
 }

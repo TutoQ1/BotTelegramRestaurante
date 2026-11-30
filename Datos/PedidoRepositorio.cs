@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -59,7 +59,7 @@ namespace Datos
 
             Pedido guardado = new Pedido(id, pedido.ChatId, pedido.NombreCliente, pedido.Opcion,
                                          pedido.NombrePlato, pedido.Minutos, pedido.HoraPedido,
-                                         pedido.HoraListo, pedido.Notificado, pedido.Cancelado);
+                                         pedido.HoraListo, pedido.Notificado, pedido.Cancelado, pedido.PrecioUnitario, pedido.GrupoId);
             pedidos.Add(guardado);
             Guardar(pedidos);
             return guardado;
@@ -89,7 +89,9 @@ namespace Datos
                 p.HoraPedido.ToString(FormatoFecha, CultureInfo.InvariantCulture),
                 p.HoraListo.ToString(FormatoFecha, CultureInfo.InvariantCulture),
                 p.Notificado ? "1" : "0",
-                p.Cancelado ? "1" : "0"
+                p.Cancelado ? "1" : "0",
+                p.PrecioUnitario.ToString(CultureInfo.InvariantCulture),
+                p.GrupoId
             });
         }
 
@@ -113,7 +115,9 @@ namespace Datos
 
             pedido = new Pedido(id, chatId, campos[2], campos[3], campos[4], minutos,
                                 horaPedido, horaListo, campos[8] == "1",
-                                campos.Length > CantidadCampos && campos[9] == "1");
+                                campos.Length > CantidadCampos && campos[9] == "1",
+                                campos.Length > 10 ? decimal.Parse(campos[10], CultureInfo.InvariantCulture) : 0m,
+                                campos.Length > 11 ? campos[11] : null);
             return true;
         }
 

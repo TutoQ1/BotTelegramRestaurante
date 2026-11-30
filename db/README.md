@@ -97,3 +97,7 @@ psql "..." -f 04_rollback.sql   # borra las cuatro tablas
   `05_consultas.sql`.
 - **Los pedidos no se borran.** Cancelar solo marca `cancelado_en`; el
   historial y las estadísticas siguen funcionando.
+
+
+## Precios y grupos de compra
+La aplicación ejecuta `MigracionPostgres.Ejecutar()` al iniciar, antes de cargar menú y pedidos. No se requiere ejecutar manualmente `06_migracion_precios_grupos.sql`. La migración conserva los `pedidos.id`, asigna el precio actual del menú a los pedidos antiguos (incluidos cancelados) y crea un grupo individual para cada pedido antiguo porque no hay evidencia fiable para unir compras históricas. Los pedidos confirmados juntos reciben un mismo `grupo_id`; el identificador individual `id` permanece intacto.

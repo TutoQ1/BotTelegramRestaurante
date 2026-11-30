@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Entidades
 {
@@ -9,7 +9,7 @@ namespace Entidades
     public class Pedido
     {
         public Pedido(int id, long chatId, string nombreCliente, string opcion, string nombrePlato,
-                      int minutos, DateTime horaPedido, DateTime horaListo, bool notificado, bool cancelado = false)
+                      int minutos, DateTime horaPedido, DateTime horaListo, bool notificado, bool cancelado = false, decimal precioUnitario = 0m, string grupoId = null)
         {
             Id = id;
             ChatId = chatId;
@@ -21,13 +21,15 @@ namespace Entidades
             HoraListo = horaListo;
             Notificado = notificado;
             Cancelado = cancelado;
+            PrecioUnitario = precioUnitario;
+            GrupoId = grupoId ?? Guid.NewGuid().ToString("N");
         }
 
         /// <summary>Crea un pedido nuevo a partir de un plato del menú (GRASP Creador).</summary>
         public static Pedido Crear(int id, long chatId, string nombreCliente, Plato plato, DateTime ahora)
         {
             return new Pedido(id, chatId, nombreCliente, plato.Opcion, plato.Nombre,
-                              plato.Minutos, ahora, ahora.AddMinutes(plato.Minutos), false);
+                              plato.Minutos, ahora, ahora.AddMinutes(plato.Minutos), false, false, plato.Precio, Guid.NewGuid().ToString("N"));
         }
 
         public int Id { get; }
@@ -40,6 +42,8 @@ namespace Entidades
         public DateTime HoraListo { get; private set; }
         public bool Notificado { get; private set; }
         public bool Cancelado { get; private set; }
+        public decimal PrecioUnitario { get; }
+        public string GrupoId { get; }
 
         public bool EstaPendiente
         {
