@@ -3,16 +3,108 @@
   "WorkspaceRootPath": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D9037355-19A9-4C98-BED0-D333AE8ABBA5}|Logica\\Logica.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\logica\\bitacora.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D9037355-19A9-4C98-BED0-D333AE8ABBA5}|Logica\\Logica.csproj|solutionrelative:logica\\bitacora.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D9037355-19A9-4C98-BED0-D333AE8ABBA5}|Logica\\Logica.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\logica\\pedidoservicio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9037355-19A9-4C98-BED0-D333AE8ABBA5}|Logica\\Logica.csproj|solutionrelative:logica\\pedidoservicio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\datos\\formatoarchivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\contratos\\ipedidorepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\contratos\\ipedidorepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\datos\\formatoarchivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|solutionrelative:datos\\formatoarchivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\datos\\clienterepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\datos\\clienterepositoriopostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|solutionrelative:datos\\clienterepositoriopostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\datos\\clienterepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|solutionrelative:datos\\clienterepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\contratos\\iclienterepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\contratos\\iclienterepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\datos\\pedidorepositoriopostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|solutionrelative:datos\\pedidorepositoriopostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\contratos\\inotificacionrepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\contratos\\inotificacionrepositorio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\datos\\notificacionrepositoriopostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|solutionrelative:datos\\notificacionrepositoriopostgres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\notificacionpendiente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\notificacionpendiente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\contratos\\icanalmensajeria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\contratos\\icanalmensajeria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\informacionbot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\informacionbot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\cliente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\cliente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\mensajeentrante.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\mensajeentrante.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\pedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\pedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\plato.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\plato.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\entidades\\tiponotificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C88F1F47-6EA4-4C77-8AF8-A54C63793276}|Entidades\\Entidades.csproj|solutionrelative:entidades\\tiponotificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\datos\\telegramcanal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{01DBE037-D4A2-433C-A916-6CCE228DF85D}|Datos\\Datos.csproj|solutionrelative:datos\\telegramcanal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\formventas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\formventas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\textos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\textos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\principal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\principal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\principal.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\principal.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\formventas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\formventas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|c:\\users\\pc\\desktop\\github\\bottelegram\\bottelegramrestaurante\\bottelegram\\formhistorial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{AAC83CF1-3487-4F87-93F2-7B7C5A9D5BE2}|BotTelegram\\BotTelegram.csproj|solutionrelative:bottelegram\\formhistorial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9037355-19A9-4C98-BED0-D333AE8ABBA5}|Logica\\Logica.csproj|C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\logica\\bitacora.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9037355-19A9-4C98-BED0-D333AE8ABBA5}|Logica\\Logica.csproj|solutionrelative:logica\\bitacora.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -27,19 +119,48 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Bitacora.cs",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Logica\\Bitacora.cs",
-              "RelativeDocumentMoniker": "Logica\\Bitacora.cs",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Logica\\Bitacora.cs",
-              "RelativeToolTip": "Logica\\Bitacora.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "PedidoServicio.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Logica\\PedidoServicio.cs",
+              "RelativeDocumentMoniker": "Logica\\PedidoServicio.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Logica\\PedidoServicio.cs",
+              "RelativeToolTip": "Logica\\PedidoServicio.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T22:59:43.844Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T06:26:20.882Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "IPedidoRepositorio.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\IPedidoRepositorio.cs",
+              "RelativeDocumentMoniker": "Entidades\\Contratos\\IPedidoRepositorio.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\IPedidoRepositorio.cs",
+              "RelativeToolTip": "Entidades\\Contratos\\IPedidoRepositorio.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAQAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:26:30.815Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClienteRepositorioPostgres.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\ClienteRepositorioPostgres.cs",
+              "RelativeDocumentMoniker": "Datos\\ClienteRepositorioPostgres.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\ClienteRepositorioPostgres.cs",
+              "RelativeToolTip": "Datos\\ClienteRepositorioPostgres.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:37:05.851Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "FormatoArchivo.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\FormatoArchivo.cs",
               "RelativeDocumentMoniker": "Datos\\FormatoArchivo.cs",
@@ -48,20 +169,312 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-17T22:59:32.683Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "ClienteRepositorio.cs",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\ClienteRepositorio.cs",
               "RelativeDocumentMoniker": "Datos\\ClienteRepositorio.cs",
               "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\ClienteRepositorio.cs",
               "RelativeToolTip": "Datos\\ClienteRepositorio.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABoAAAAAAAAAAAAIwCsAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-17T22:59:00.34Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IClienteRepositorio.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\IClienteRepositorio.cs",
+              "RelativeDocumentMoniker": "Entidades\\Contratos\\IClienteRepositorio.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\IClienteRepositorio.cs",
+              "RelativeToolTip": "Entidades\\Contratos\\IClienteRepositorio.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAQAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:15:34.34Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PedidoRepositorioPostgres.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\PedidoRepositorioPostgres.cs",
+              "RelativeDocumentMoniker": "Datos\\PedidoRepositorioPostgres.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\PedidoRepositorioPostgres.cs",
+              "RelativeToolTip": "Datos\\PedidoRepositorioPostgres.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAuwBwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:26:53.625Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NotificacionRepositorioPostgres.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\NotificacionRepositorioPostgres.cs",
+              "RelativeDocumentMoniker": "Datos\\NotificacionRepositorioPostgres.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\NotificacionRepositorioPostgres.cs",
+              "RelativeToolTip": "Datos\\NotificacionRepositorioPostgres.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:25:46.479Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "INotificacionRepositorio.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\INotificacionRepositorio.cs",
+              "RelativeDocumentMoniker": "Entidades\\Contratos\\INotificacionRepositorio.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\INotificacionRepositorio.cs",
+              "RelativeToolTip": "Entidades\\Contratos\\INotificacionRepositorio.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:23:12.916Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "NotificacionPendiente.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\NotificacionPendiente.cs",
+              "RelativeDocumentMoniker": "Entidades\\NotificacionPendiente.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\NotificacionPendiente.cs",
+              "RelativeToolTip": "Entidades\\NotificacionPendiente.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:05:59.026Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ICanalMensajeria.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\ICanalMensajeria.cs",
+              "RelativeDocumentMoniker": "Entidades\\Contratos\\ICanalMensajeria.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Contratos\\ICanalMensajeria.cs",
+              "RelativeToolTip": "Entidades\\Contratos\\ICanalMensajeria.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T04:46:40.937Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Cliente.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Cliente.cs",
+              "RelativeDocumentMoniker": "Entidades\\Cliente.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Cliente.cs",
+              "RelativeToolTip": "Entidades\\Cliente.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:25:25.826Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "InformacionBot.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\InformacionBot.cs",
+              "RelativeDocumentMoniker": "Entidades\\InformacionBot.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\InformacionBot.cs",
+              "RelativeToolTip": "Entidades\\InformacionBot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T04:54:06.738Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MensajeEntrante.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\MensajeEntrante.cs",
+              "RelativeDocumentMoniker": "Entidades\\MensajeEntrante.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\MensajeEntrante.cs",
+              "RelativeToolTip": "Entidades\\MensajeEntrante.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T04:55:13.604Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Pedido.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Pedido.cs",
+              "RelativeDocumentMoniker": "Entidades\\Pedido.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Pedido.cs",
+              "RelativeToolTip": "Entidades\\Pedido.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T00:48:02.505Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Plato.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Plato.cs",
+              "RelativeDocumentMoniker": "Entidades\\Plato.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\Plato.cs",
+              "RelativeToolTip": "Entidades\\Plato.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:06:06.809Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "TipoNotificacion.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\TipoNotificacion.cs",
+              "RelativeDocumentMoniker": "Entidades\\TipoNotificacion.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Entidades\\TipoNotificacion.cs",
+              "RelativeToolTip": "Entidades\\TipoNotificacion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T05:07:24.591Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "TelegramCanal.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\TelegramCanal.cs",
+              "RelativeDocumentMoniker": "Datos\\TelegramCanal.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Datos\\TelegramCanal.cs",
+              "RelativeToolTip": "Datos\\TelegramCanal.cs",
+              "ViewState": "AgIAABgAAAB4ceKrHSM3wC0AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T04:54:38.069Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FormVentas.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\FormVentas.cs",
+              "RelativeDocumentMoniker": "BotTelegram\\FormVentas.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\FormVentas.cs",
+              "RelativeToolTip": "BotTelegram\\FormVentas.cs",
+              "ViewState": "AgIAAJwAAAAA4V28H48swA4AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:23:21.255Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Textos.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Textos.cs",
+              "RelativeDocumentMoniker": "BotTelegram\\Textos.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Textos.cs",
+              "RelativeToolTip": "BotTelegram\\Textos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:23:02.206Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Program.cs",
+              "RelativeDocumentMoniker": "BotTelegram\\Program.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Program.cs",
+              "RelativeToolTip": "BotTelegram\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:23:01.334Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Principal.resx",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Principal.resx",
+              "RelativeDocumentMoniker": "BotTelegram\\Principal.resx",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Principal.resx",
+              "RelativeToolTip": "BotTelegram\\Principal.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-08T23:22:55.295Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Principal.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Principal.cs",
+              "RelativeDocumentMoniker": "BotTelegram\\Principal.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\Principal.cs [Dise\u00F1o]",
+              "RelativeToolTip": "BotTelegram\\Principal.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:22:52.831Z",
+              "EditorCaption": " [Dise\u00F1o]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "FormVentas.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\FormVentas.cs",
+              "RelativeDocumentMoniker": "BotTelegram\\FormVentas.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\FormVentas.cs [Dise\u00F1o]",
+              "RelativeToolTip": "BotTelegram\\FormVentas.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:22:51.863Z",
+              "EditorCaption": " [Dise\u00F1o]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "FormHistorial.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\FormHistorial.cs",
+              "RelativeDocumentMoniker": "BotTelegram\\FormHistorial.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\BotTelegram\\FormHistorial.cs [Dise\u00F1o]",
+              "RelativeToolTip": "BotTelegram\\FormHistorial.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T23:22:49.929Z",
+              "EditorCaption": " [Dise\u00F1o]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Bitacora.cs",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Logica\\Bitacora.cs",
+              "RelativeDocumentMoniker": "Logica\\Bitacora.cs",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\GitHub\\botTelegram\\BotTelegramRestaurante\\Logica\\Bitacora.cs",
+              "RelativeToolTip": "Logica\\Bitacora.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T22:59:43.844Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

@@ -2,12 +2,9 @@ C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\L
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Logica.pdb
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Datos.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Entidades.dll
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Telegram.Bot.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\System.Threading.Tasks.Extensions.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Datos.pdb
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Entidades.pdb
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Telegram.Bot.pdb
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Telegram.Bot.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\System.Threading.Tasks.Extensions.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\obj\Debug\Logica.csproj.AssemblyReference.cache
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\obj\Debug\Logica.csproj.CoreCompileInputs.cache
@@ -38,3 +35,5 @@ C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\S
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Microsoft.Bcl.HashCode.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Microsoft.Bcl.HashCode.xml
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Newtonsoft.Json.dll
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\Logica\bin\Debug\Newtonsoft.Json.xml

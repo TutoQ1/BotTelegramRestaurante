@@ -1,24 +1,16 @@
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\BotTelegram.exe.config
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\BotTelegram.exe
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\BotTelegram.pdb
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Entidades.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Logica.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Datos.dll
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Telegram.Bot.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Threading.Tasks.Extensions.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Entidades.pdb
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Logica.pdb
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Datos.pdb
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Telegram.Bot.pdb
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Telegram.Bot.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Threading.Tasks.Extensions.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.csproj.AssemblyReference.cache
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.Properties.Resources.resources
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.csproj.GenerateResource.cache
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.csproj.CoreCompileInputs.cache
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTeleg.A1339E09.Up2Date
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.exe
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.pdb
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Npgsql.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Memory.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
@@ -31,7 +23,6 @@ C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\De
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Numerics.Vectors.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Npgsql.xml
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Memory.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Extensions.Logging.Abstractions.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Threading.Channels.xml
@@ -39,10 +30,8 @@ C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\De
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Buffers.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Collections.Immutable.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Numerics.Vectors.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Extensions.DependencyInjection.Abstractions.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.csproj.SuggestedBindingRedirects.cache
-C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.exe.config
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Bcl.HashCode.dll
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\Microsoft.Bcl.HashCode.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\IndexRange.dll
@@ -59,3 +48,12 @@ C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\De
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Text.Encodings.Web.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.Text.Json.xml
 C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\System.ValueTuple.xml
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\EAT BOT.exe.config
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\EAT BOT.exe
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\bin\Debug\EAT BOT.pdb
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\EAT BOT.exe.config
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.FormHistorial.resources
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.FormVentas.resources
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\BotTelegram.Principal.resources
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\EAT BOT.exe
+C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante\BotTelegram\obj\Debug\EAT BOT.pdb

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>EATBOT - Documento tecnico de funcionamiento</title>
+<style>
+  @page {
+    size: A4;
+    margin: 17mm 15mm 17mm 15mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.5;
+    color: #1f2937;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, h4 { color: #123a5e; page-break-after: avoid; }
+  h1 { font-size: 21pt; margin: 0 0 6mm 0; border-bottom: 3px solid #1f6fb2; padding-bottom: 3mm; }
+  h2 { font-size: 15pt; margin: 8mm 0 3mm 0; border-left: 5px solid #1f6fb2; padding-left: 3mm; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm 0; color: #1f4e79; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm 0; }
+  p { margin: 0 0 3mm 0; text-align: justify; }
+  ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+  li { margin: 0 0 1.2mm 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm 0; font-size: 9.3pt; }
+  th {
+    background: #1f4e79; color: #ffffff; text-align: left;
+    padding: 2.2mm 2.6mm; border: 1px solid #1f4e79; font-weight: 600;
+  }
+  td { padding: 2mm 2.6mm; border: 1px solid #cbd5e1; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f4f7fb; }
+  tr { page-break-inside: avoid; }
+  code, pre, .mono { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+  code { font-size: 9pt; background: #eef2f7; padding: 0.4mm 1.2mm; border-radius: 2px; color: #0b3a62; }
+  pre {
+    background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 3px;
+    padding: 3mm 3.5mm; font-size: 8.4pt; line-height: 1.38;
+    white-space: pre-wrap; word-break: break-word;
+    margin: 2mm 0 4mm 0; color: #0f172a; page-break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; font-size: 8.4pt; }
+  .note, .warn, .ok {
+    padding: 2.6mm 3.5mm; margin: 3mm 0 4mm 0; border-radius: 2px; page-break-inside: avoid;
+  }
+  .note { border-left: 4px solid #2563eb; background: #eff6ff; }
+  .warn { border-left: 4px solid #b91c1c; background: #fef2f2; }
+  .ok   { border-left: 4px solid #15803d; background: #f0fdf4; }
+  .note p, .warn p, .ok p { margin: 0 0 1.5mm 0; }
+  .small { font-size: 8.8pt; color: #475569; }
+  .tag {
+    display: inline-block; font-size: 8pt; font-weight: 600;
+    padding: 0.6mm 2mm; border-radius: 3px; margin-right: 1.5mm;
+    background: #e2e8f0; color: #1f4e79;
+  }
+  .page { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  .cover {
+    height: 255mm; display: flex; flex-direction: column; justify-content: center;
+    page-break-after: always; position: relative;
+  }
+  .cover .barra { width: 38mm; height: 3mm; background: #1f6fb2; margin-bottom: 9mm; }
+  .cover .titulo { font-size: 34pt; font-weight: 700; color: #123a5e; line-height: 1.1; margin-bottom: 5mm; }
+  .cover .subtitulo { font-size: 14pt; color: #475569; margin-bottom: 16mm; }
+  .cover .meta { font-size: 10pt; color: #334155; border-top: 1px solid #cbd5e1; padding-top: 5mm; }
+  .cover .meta div { margin-bottom: 2mm; }
+  .cover .meta strong { color: #123a5e; display: inline-block; width: 38mm; }
+  .toc { columns: 2; column-gap: 12mm; }
+  .toc a { color: #1f4e79; text-decoration: none; }
+  .toc ol { padding-left: 6mm; }
+  .toc li { margin-bottom: 1.6mm; font-size: 10pt; }
+  .kpi { display: flex; gap: 3mm; margin: 3mm 0 5mm 0; }
+  .kpi div {
+    flex: 1; border: 1px solid #cbd5e1; border-top: 3px solid #1f6fb2;
+    padding: 2.5mm 3mm; background: #f8fafc;
+  }
+  .kpi b { display: block; font-size: 15pt; color: #123a5e; }
+  .kpi span { font-size: 8.6pt; color: #475569; }
+  .footer-note { margin-top: 8mm; border-top: 1px solid #cbd5e1; padding-top: 2.5mm; font-size: 8.5pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<div class="cover">
+  <div class="barra"></div>
+  <div class="titulo">EATBOT<br>Documento tecnico de funcionamiento</div>
+  <div class="subtitulo">Bot de Telegram para la gestion de pedidos de un restaurante<br>Arquitectura, flujo, capas, logica de negocio y asincronia</div>
+  <div class="meta">
+    <div><strong>Proyecto</strong> BotTelegramRestaurante</div>
+    <div><strong>Ruta</strong> C:\Users\PC\Desktop\GitHub\botTelegram\BotTelegramRestaurante</div>
+    <div><strong>Plataforma</strong> Windows Forms, .NET Framework 4.7.2</div>
+    <div><strong>Persistencia</strong> PostgreSQL 12 o superior</div>
+    <div><strong>Fecha</strong> 9 de diciembre de 2026</div>
+    <div><strong>Version</strong> 1.0</div>
+  </div>
+</div>
+
+<!-- ============================ INDICE ============================ -->
+<h1>Indice</h1>
+<div class="toc">
+  <ol>
+    <li><a href="#s1">Introduccion y resumen ejecutivo</a></li>
+    <li><a href="#s2">Arquitectura general por capas</a></li>
+    <li><a href="#s3">Flujo de funcionamiento</a></li>
+    <li><a href="#s4">Capa Entidades: dominio y contratos</a></li>
+    <li><a href="#s5">Capa Datos: infraestructura</a></li>
+    <li><a href="#s6">Capa Logica: reglas y orquestacion</a></li>
+    <li><a href="#s7">Capa BotTelegram: presentacion</a></li>
+    <li><a href="#s8">Capa de base de datos</a></li>
+    <li><a href="#s9">Recorridos por operacion</a></li>
+    <li><a href="#s10">Logica de negocio y reglas</a></li>
+    <li><a href="#s11">SOLID y GRASP</a></li>
+    <li><a href="#s12">Task, async y await</a></li>
+    <li><a href="#s13">Clases y metodos no utilizados</a></li>
+    <li><a href="#s14">Anexos: comandos, tecnologias y glosario</a></li>
+  </ol>
+</div>
+<div class="note">
+  <p><strong>Como leer este documento.</strong> Las secciones 1 a 3 explican el sistema de forma global. Las secciones 4 a 8 describen cada capa y cada clase. Las secciones 9 y 10 detallan los recorridos y las reglas del negocio. La seccion 11 evalua SOLID y GRASP, y la seccion 12 explica en profundidad el modelo asincrono (<code>Task</code>, <code>async</code>, <code>await</code>) usado por el canal de mensajeria.</p>
+</div>
+
+<!-- ============================ 1. INTRODUCCION ============================ -->
+<h1 id="s1" class="page">1. Introduccion y resumen ejecutivo</h1>
+
+<h2>1.1 Que es EATBOT</h2>
+<p>EATBOT es una aplicacion de escritorio para Windows que automatiza la toma de pedidos de un restaurante a traves de un bot de Telegram. El cliente conversa con el bot desde su telefono, el operador del restaurante controla la cocina desde un panel de Windows Forms, y el bot avisa automaticamente cuando cada pedido esta listo. Toda la informacion se conserva en PostgreSQL.</p>
+
+<div class="kpi">
+  <div><b>4</b><span>capas de codigo (Entidades, Datos, Logica, BotTelegram)</span></div>
+  <div><b>12</b><span>comandos del bot registrados en la fabrica</span></div>
+  <div><b>4</b><span>tablas: clientes, platos, pedidos, notificaciones</span></div>
+  <div><b>2</b><span>bucles en segundo plano: receptor y notificador</span></div>
+</div>
+
+<h2>1.2 Funcionalidades principales</h2>
+<ul>
+  <li>El cliente escribe <code>/menu</code> (o pulsa el boton) y recibe la carta con letras A, B, C, D.</li>
+  <li>Puede elegir varios platos, ver un resumen con totales y confirmarlos todos juntos.</li>
+  <li>Cada compra se agrupa con un <code>grupo_id</code> comun, lo que permite reportes de ventas por compra.</li>
+  <li>Comandos del cliente: <code>/menu</code>, <code>/estado</code>, <code>/cancelar</code>, <code>/start</code>, <code>/confirmar</code> y el texto <code>#numero</code> para cancelar un pedido concreto.</li>
+  <li>El panel muestra pedidos pendientes y listos, permite marcarlos como listos antes de tiempo o cancelarlos.</li>
+  <li>Al cumplirse el tiempo estimado, el bot envia el aviso de &laquo;pedido listo&raquo;.</li>
+  <li>Si Telegram falla, el aviso no se pierde: queda en una cola en la base y se reintenta con espera creciente hasta 6 veces.</li>
+  <li>El historial y el reporte de ventas consultan pedidos, estados, ingresos y platos mas vendidos.</li>
+</ul>
+
+<h2>1.3 Tecnologias</h2>
+<table>
+  <thead><tr><th style="width:30%">Elemento</th><th>Tecnologia</th></tr></thead>
+  <tbody>
+    <tr><td>Lenguaje y runtime</td><td>C# sobre .NET Framework 4.7.2</td></tr>
+    <tr><td>Interfaz</td><td>Windows Forms (WinForms)</td></tr>
+    <tr><td>Base de datos</td><td>PostgreSQL 12+ mediante Npgsql 8.0.9</td></tr>
+    <tr><td>Mensajeria</td><td>API HTTP de Telegram, con <code>HttpClient</code> y Newtonsoft.Json 13.0.3</td></tr>
+    <tr><td>Concurrencia</td><td><code>Task</code>, <code>async</code>/<code>await</code>, <code>CancellationToken</code> y <code>lock</code></td></tr>
+    <tr><td>Empaquetado</td><td>Solucion <code>BotTelegram.slnx</code> con 4 proyectos</td></tr>
+  </tbody>
+</table>
+
+<h2>1.4 Resumen del diseno</h2>
+<p>El sistema sigue una arquitectura en capas con inversion de dependencias parcial: el dominio (<code>Entidades</code>) define las entidades y los contratos; la infraestructura (<code>Datos</code>) los implementa; la logica (<code>Logica</code>) contiene las reglas del negocio y orquesta; y la presentacion (<code>BotTelegram</code>) solo habla con un controlador. La fabrica <code>RestauranteFabrica</code> arma todo el sistema en un unico lugar.</p>
+<div class="note">
+  <p><strong>Desviacion importante.</strong> El proyecto <code>Logica</code> referencia directamente al proyecto <code>Datos</code> en el archivo <code>.csproj</code>, porque la fabrica instancia repositorios concretos de PostgreSQL y el canal de Telegram. Esto simplifica el arranque, pero rompe la regla de que la logica solo conozca interfaces. Se analiza en la seccion 11.</p>
+</div>
+
+<!-- ============================ 2. ARQUITECTURA ============================ -->
+<h1 id="s2" class="page">2. Arquitectura general por capas</h1>
+
+<h2>2.1 Diagrama de dependencias</h2>
+<pre><code>BotTelegram (WinForms / exe)
+   |
+   +---&gt; Logica
+   |       |
+   |       +---&gt; Entidades
+   |       |
+   |       +---&gt; Datos      &lt;-- Logica SI referencia Datos
+   |               |
+   |               +---&gt; Entidades
+   |
+   +---&gt; Entidades</code></pre>
+
+<h2>2.2 Responsabilidad de cada capa</h2>
+<table>
+  <thead><tr><th style="width:17%">Proyecto</th><th style="width:53%">Responsabilidad</th><th>Depende de</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Entidades</strong></td><td>Datos del dominio (<code>Pedido</code>, <code>Plato</code>, <code>Cliente</code>) y contratos (interfaces) que la logica necesita. No conoce SQL, Telegram ni ventanas.</td><td>Nada</td></tr>
+    <tr><td><strong>Datos</strong></td><td>Implementaciones concretas: repositorios PostgreSQL, repositorios de archivo plano, canal de Telegram, conexion y migracion.</td><td>Entidades</td></tr>
+    <tr><td><strong>Logica</strong></td><td>Reglas del negocio: servicios, comandos del bot, notificador, controlador y fabrica. Decide que se hace y coordina.</td><td>Entidades y Datos</td></tr>
+    <tr><td><strong>BotTelegram</strong></td><td>Ventanas de Windows Forms: panel principal, historial y reporte de ventas. Solo habla con <code>RestauranteControlador</code>.</td><td>Logica y Entidades</td></tr>
+    <tr><td><strong>db</strong></td><td>Scripts SQL: esquema, menu inicial, migraciones, rollback y consultas de apoyo.</td><td>PostgreSQL</td></tr>
+  </tbody>
+</table>
+
+<h2>2.3 Regla de dependencia</h2>
+<p>La regla que se intenta respetar es: <strong>los formularios solo hablan con el controlador</strong> y <strong>la logica solo conoce las interfaces del dominio</strong>. La primera se cumple. La segunda se cumple en los constructores de los servicios, pero no en la fabrica, que vive en <code>Logica</code> y conoce las clases concretas de <code>Datos</code>.</p>
+
+<h2>2.4 Composicion del sistema</h2>
+<p>No se usa un contenedor de inyeccion de dependencias. La inyeccion es manual por constructor y se centraliza en <code>RestauranteFabrica.Crear()</code>:</p>
+<pre><code>public static RestauranteControlador Crear()
+{
+    try
+    {
+        return Armar();
+    }
+    catch (Exception ex)
+    {
+        throw new RestauranteException("Error al cargar datos: " + ex.Message, ex);
+    }
+}</code></pre>
+<p><code>Armar()</code> ejecuta la migracion, crea la bitacora, carga el menu, los pedidos y los clientes, construye los repositorios, el canal de Telegram, el procesador con sus comandos, el receptor, el notificador, el bot y finalmente el controlador.</p>
+
+<!-- ============================ 3. FLUJO ============================ -->
+<h1 id="s3" class="page">3. Flujo de funcionamiento</h1>
+
+<h2>3.1 Arranque de la aplicacion</h2>
+<pre><code>Program.Main
+ |
+ +-- RestauranteFabrica.Crear()
+ |     |
+ |     +-- MigracionPostgres.Ejecutar()            ALTER TABLE idempotentes
+ |     +-- new Bitacora()
+ |     +-- MenuRestaurante.DesdeRepositorio(...)    carga tabla platos
+ |     +-- new PedidoServicio(...)                  carga TODOS los pedidos
+ |     +-- new ClienteServicio(...)                 carga todos los clientes
+ |     +-- new NotificacionRepositorioPostgres()
+ |     +-- new TelegramCanal()
+ |     +-- new ProcesadorMensajes(12 comandos)
+ |     +-- new ReceptorMensajes / NotificadorPedidos
+ |     +-- new BotServicio
+ |     +-- new RestauranteControlador
+ |
+ +-- Application.Run(new Principal(controlador))</code></pre>
+<p>Si la base de datos no responde o falta la cadena de conexion, <code>Crear()</code> lanza una <code>RestauranteException</code> con un mensaje apto para el usuario. <code>Program</code> la muestra en un cuadro de dialogo y no abre la ventana principal.</p>
+
+<h2>3.2 Iniciar el bot</h2>
+<p>El operador pega el token y pulsa <strong>Iniciar bot</strong>. La llamada recorre <code>Principal.BtnIniciar_Click</code> &rarr; <code>RestauranteControlador.IniciarBotAsync</code> &rarr; <code>BotServicio.IniciarAsync</code>:</p>
+<ol>
+  <li>Valida que el token no este vacio y que el bot no este ya activo.</li>
+  <li><code>TelegramCanal.ConectarAsync</code> llama a <code>getMe</code> por HTTP y obtiene nombre y usuario.</li>
+  <li>Crea un <code>CancellationTokenSource</code> y lanza dos bucles independientes con <code>Task.Run</code>.</li>
+  <li><code>ReceptorMensajes.EjecutarAsync</code> escucha mensajes.</li>
+  <li><code>NotificadorPedidos.EjecutarAsync</code> vigila pedidos vencidos y envia avisos.</li>
+</ol>
+
+<h2>3.3 Recepcion de un mensaje</h2>
+<pre><code>TelegramCanal.RecibirAsync          getUpdates, long polling de 30 s
+ |
+ +-- ReceptorMensajes.EjecutarAsync
+       |
+       +-- por cada mensaje: AtenderAsync
+             |
+             +-- ClienteServicio.RegistrarSiEsNuevo(chatId, nombre)
+             +-- Bitacora.Registrar(...)
+             +-- ProcesadorMensajes.Procesar(mensaje)
+             |     +-- primer IComandoBot cuyo Atiende(texto) sea true
+             +-- TelegramCanal.EnviarAsync(chatId, respuesta)</code></pre>
+<p>Los errores de un mensaje no tumban el bucle: se registran en la bitacora y se continua. Si falla el canal, el receptor espera 2 segundos y reintenta.</p>
+
+<h2>3.4 Seleccion y confirmacion de un pedido</h2>
+<ol>
+  <li><code>/start</code> &rarr; <code>ComandoInicio</code> &rarr; bienvenida y menu.</li>
+  <li><code>/menu</code> &rarr; <code>ComandoMenu</code> &rarr; <code>MensajesBot.Menu</code>.</li>
+  <li>El cliente pulsa A, B, C o D. <code>ComandoPedirPlato</code> comprueba <code>menu.Existe(texto)</code> y llama a <code>PedidoServicio.PrepararSeleccion</code>, que guarda el plato en un diccionario en memoria por <code>chatId</code>. <strong>Todavia no se registra nada en la base.</strong></li>
+  <li>El cliente puede agregar mas platos o pulsar <strong>Confirmar pedido</strong>. <code>ComandoConfirmar</code> llama a <code>PedidoServicio.ConfirmarSeleccion</code>.</li>
+  <li>Dentro de un <code>lock</code>, se genera un <code>grupo_id</code> comun, se inserta un pedido por plato con el precio copiado del menu y la base asigna el <code>id</code> con <code>INSERT ... RETURNING id</code>.</li>
+  <li>Se limpia el carrito en memoria y se responde con IDs, precios y total.</li>
+  <li><code>/estado</code> lista los pedidos pendientes del chat con minutos restantes.</li>
+</ol>
+<div class="warn">
+  <p><strong>Limitacion.</strong> El carrito vive solo en memoria. Si la aplicacion se reinicia entre la seleccion y la confirmacion, el cliente pierde los platos elegidos sin recibir aviso.</p>
+</div>
+
+<h2>3.5 Aviso de pedido listo</h2>
+<pre><code>NotificadorPedidos.EjecutarAsync       cada 2 segundos
+ |
+ +-- EncolarAvisosVencidos()
+ |     +-- PedidoServicio.ObtenerPorAvisar(DateTime.Now)
+ |           condicion: EstaPendiente &amp;&amp; ahora &gt;= HoraListo
+ |     +-- INotificacionRepositorio.Encolar(pedidoId, "pedido_listo", chatId, texto)
+ |           INSERT ... ON CONFLICT (pedido_id, tipo) DO NOTHING   idempotente
+ |
+ +-- EnviarPendientesAsync()
+       +-- ObtenerPendientes(ahora, limite 20)
+       +-- si el pedido se cancelo: MarcarOmitida
+       +-- canal.EnviarAsync(...)
+             +-- OK   -&gt; MarcarEnviada + PedidoServicio.MarcarNotificado
+             +-- FAIL -&gt; MarcarFallo (intentos + 1, espera creciente)</code></pre>
+<p>La cola esta en PostgreSQL, por lo que un fallo de red o cerrar la aplicacion no pierde el aviso: al volver a arrancar, el notificador la retoma. La espera creciente es de 30 segundos, 1, 2, 4 y 8 minutos, con tope de 10 minutos. Al sexto intento fallido el aviso pasa a estado <code>fallida</code>.</p>
+
+<h2>3.6 Panel de escritorio</h2>
+<ul>
+  <li><code>Principal</code> usa un <code>Timer</code> de 1 segundo que llama a <code>controlador.ObtenerPedidosPanel()</code> y repinta la tabla. Cada 5 segundos recalcula el resumen del dia.</li>
+  <li><strong>Marcar como listo</strong>: exige que el bot este activo; <code>PedidoServicio.MarcarListo</code> pone <code>HoraListo = DateTime.Now</code> y actualiza la base. En la siguiente pasada, el notificador lo detecta y avisa.</li>
+  <li><strong>Cancelar pedido</strong>: solo pedidos pendientes. Si el bot esta activo, encola el aviso de cancelacion para el cliente.</li>
+  <li><code>FormHistorial</code> y <code>FormVentas</code> leen de la cache en memoria de <code>PedidoServicio</code>.</li>
+</ul>
+
+<h2>3.7 Maquina de estados del pedido</h2>
+<pre><code>                 confirmar
+   (carrito) ---------------&gt; EN_PREPARACION
+                                   |        |
+                     ahora &gt;= hora_listo  cancelar
+                                   |        |
+                                   v        v
+                            aviso enviado  CANCELADO
+                                   |
+                                   v
+                              NOTIFICADO (listo)</code></pre>
+<p>El estado se deriva en la base con la columna generada <code>estado</code>: si <code>cancelado_en</code> no es null es <code>cancelado</code>; si <code>notificado_en</code> no es null es <code>listo</code>; en otro caso, <code>en_preparacion</code>. La restriccion <code>pedidos_no_doble_estado</code> impide que un pedido este notificado y cancelado a la vez.</p>
+
+<h2>3.8 Cancelacion por el cliente</h2>
+<ol>
+  <li><code>/cancelar</code> o el boton muestran las opciones: cancelar uno o cancelar todos.</li>
+  <li><strong>Cancelar uno</strong> lista los pendientes con formato <code>#id - plato</code>.</li>
+  <li>El cliente escribe <code>#12</code> y <code>ComandoCancelarPorId</code> cancela solo si el pedido pertenece a ese chat y sigue pendiente. Responde con el total actualizado de la compra.</li>
+  <li><strong>Cancelar todos</strong> cancela todos los pendientes del chat e informa cuantos.</li>
+  <li><strong>Cancelar seleccion</strong> solo vacia el carrito en memoria y no crea pedidos.</li>
+</ol>
+
+<!-- ============================ 4. ENTIDADES ============================ -->
+<h1 id="s4" class="page">4. Capa Entidades: dominio y contratos</h1>
+<p><strong>Responsabilidad:</strong> definir que es un pedido, un plato y un cliente, junto con las operaciones que el negocio necesita. No sabe de SQL, ni de Telegram, ni de ventanas. Es la capa mas estable: todos dependen de ella y ella no depende de nadie.</p>
+
+<h2>4.1 Clases del dominio</h2>
+<table>
+  <thead><tr><th style="width:20%">Clase</th><th style="width:31%">Que representa</th><th>Que hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Pedido</strong></td><td>Un plato pedido por un chat, con hora de entrega</td><td>Es el experto en informacion: calcula si debe avisarse (<code>DebeAvisarse</code>), cuanto falta (<code>TiempoRestante</code>, <code>MinutosRestantes</code>), si esta pendiente (<code>EstaPendiente</code>) y si cumple un filtro (<code>Cumple</code>). Controla sus transiciones con <code>MarcarComoListo</code>, <code>MarcarComoNotificado</code> y <code>MarcarComoCancelado</code>. <code>Pedido.Crear</code> construye un pedido a partir de un <code>Plato</code>. Sus propiedades son de solo lectura salvo el estado, que solo cambia por metodos.</td></tr>
+    <tr><td><strong>Plato</strong></td><td>Una opcion del menu</td><td>Inmutable: <code>Opcion</code> (A, B, C, D), <code>Nombre</code>, <code>Minutos</code> de preparacion y <code>Precio</code>.</td></tr>
+    <tr><td><strong>Cliente</strong></td><td>Un chat de Telegram</td><td>Inmutable: <code>ChatId</code> y <code>Nombre</code>.</td></tr>
+    <tr><td><strong>MensajeEntrante</strong></td><td>Un mensaje de texto recibido</td><td>Normaliza el texto con <code>Trim</code> y usa <code>"Cliente"</code> si no llego nombre. Expone <code>ChatId</code>, <code>NombreCliente</code> y <code>Texto</code>.</td></tr>
+    <tr><td><strong>NotificacionPendiente</strong></td><td>Un aviso ya guardado en la cola</td><td>Proyeccion de la tabla <code>notificaciones</code>: <code>Id</code>, <code>PedidoId</code>, <code>Tipo</code>, <code>ChatId</code>, <code>Texto</code> ya armado e <code>Intentos</code>. El texto se guarda armado para que un reintento no dependa del estado actual del pedido.</td></tr>
+    <tr><td><strong>InformacionBot</strong></td><td>Identidad del bot</td><td>Resultado de <code>getMe</code>: <code>Nombre</code> y <code>Usuario</code>.</td></tr>
+    <tr><td><strong>FiltroEstado</strong></td><td>Enum de filtros</td><td><code>Todos = 0</code>, <code>EnPreparacion = 1</code>, <code>Listos = 2</code>, <code>Cancelados = 3</code>. El orden importa porque las ventanas convierten el indice del ComboBox directamente al enum.</td></tr>
+    <tr><td><strong>TipoNotificacion</strong></td><td>Constantes de tipos de aviso</td><td><code>pedido_listo</code> y <code>pedido_cancelado</code>. Deben coincidir con el <code>CHECK</code> de la tabla <code>notificaciones</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>4.2 Contratos (interfaces)</h2>
+<table>
+  <thead><tr><th style="width:23%">Interfaz</th><th style="width:42%">Metodos</th><th>Para que</th></tr></thead>
+  <tbody>
+    <tr><td><strong>IPedidoRepositorio</strong></td><td><code>Cargar()</code>, <code>Insertar(pedido)</code> devuelve copia con id de la base, <code>Actualizar(pedido)</code></td><td>Persistencia de pedidos.</td></tr>
+    <tr><td><strong>IPlatoRepositorio</strong></td><td><code>Cargar()</code></td><td>Origen del menu.</td></tr>
+    <tr><td><strong>IClienteRepositorio</strong></td><td><code>Cargar()</code>, <code>Insertar(cliente)</code> con alta o actualizacion</td><td>Persistencia de clientes.</td></tr>
+    <tr><td><strong>INotificacionRepositorio</strong></td><td><code>Encolar</code> idempotente, <code>ObtenerPendientes</code>, <code>MarcarEnviada</code>, <code>MarcarFallo</code>, <code>MarcarOmitida</code></td><td>Cola de avisos confiable.</td></tr>
+    <tr><td><strong>ICanalMensajeria</strong></td><td><code>ConectarAsync</code> devuelve <code>InformacionBot</code>, <code>RecibirAsync</code> devuelve mensajes, <code>EnviarAsync(chatId, texto)</code></td><td>Canal de mensajeria, hoy Telegram.</td></tr>
+  </tbody>
+</table>
+
+<h2>4.3 Ejemplo: invariantes de Pedido</h2>
+<pre><code>public void MarcarComoNotificado()
+{
+    if (Cancelado)
+        return;     // un pedido cancelado nunca pasa a listo
+
+    Notificado = true;
+}
+
+public void MarcarComoCancelado()
+{
+    if (Notificado)
+        return;     // si ya se aviso al cliente, no se puede cancelar
+
+    Cancelado = true;
+}</code></pre>
+<p>Estas dos guardas son reglas de negocio reales y viven en el dominio, no en la interfaz ni en el repositorio. La base de datos las refuerza con la restriccion <code>pedidos_no_doble_estado</code>.</p>
+
+<!-- ============================ 5. DATOS ============================ -->
+<h1 id="s5" class="page">5. Capa Datos: infraestructura</h1>
+<p><strong>Responsabilidad:</strong> implementar los contratos con tecnologia concreta: PostgreSQL, HTTP de Telegram y archivos planos. No contiene reglas de negocio; solo traduce entre objetos del dominio y almacenamiento o red.</p>
+
+<h2>5.1 Clases de infraestructura</h2>
+<table>
+  <thead><tr><th style="width:27%">Clase</th><th style="width:20%">Implementa</th><th>Que hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ConexionPostgres</strong></td><td>Helper interno</td><td>Punto unico de conexion. Lee la cadena <code>"Restaurante"</code> de <code>App.config</code>; si falta o la base no responde, lanza un error explicativo.</td></tr>
+    <tr><td><strong>SqlPostgres</strong></td><td>Helper interno</td><td>Detalles de PostgreSQL: <code>SinZona</code> fuerza <code>DateTimeKind.Unspecified</code> porque las columnas son <code>timestamp</code> sin zona, y <code>AgregarFecha</code> agrega parametros de fecha que admiten null.</td></tr>
+    <tr><td><strong>MigracionPostgres</strong></td><td>Sin interfaz</td><td><code>Ejecutar()</code> corre <code>ALTER TABLE ... IF NOT EXISTS</code> al arrancar: agrega <code>precio</code> a <code>platos</code>, <code>precio_unitario</code> y <code>grupo_id</code> a <code>pedidos</code>, rellena datos viejos y crea el indice de grupo. Es idempotente y no borra pedidos.</td></tr>
+    <tr><td><strong>PedidoRepositorioPostgres</strong></td><td>IPedidoRepositorio</td><td><code>Cargar</code>: <code>SELECT</code> de todos los pedidos ordenados por id. <code>Insertar</code>: <code>INSERT ... RETURNING id</code> y devuelve el pedido con el id asignado. <code>Actualizar</code>: solo toca <code>hora_listo</code>, <code>notificado_en</code> y <code>cancelado_en</code> con <code>coalesce</code>; si el pedido no existe, lanza error.</td></tr>
+    <tr><td><strong>PlatoRepositorioPostgres</strong></td><td>IPlatoRepositorio</td><td><code>SELECT opcion, nombre, minutos, precio FROM platos WHERE activo ORDER BY orden, opcion</code>. El menu se administra sin recompilar.</td></tr>
+    <tr><td><strong>ClienteRepositorioPostgres</strong></td><td>IClienteRepositorio</td><td><code>Cargar</code> lista clientes; <code>Insertar</code> hace <code>INSERT ... ON CONFLICT (chat_id) DO UPDATE</code>, es decir, alta o actualizacion del nombre.</td></tr>
+    <tr><td><strong>NotificacionRepositorioPostgres</strong></td><td>INotificacionRepositorio</td><td><code>Encolar</code> usa <code>ON CONFLICT (pedido_id, tipo) DO NOTHING</code> para ser idempotente. <code>ObtenerPendientes</code> filtra estado pendiente y <code>proximo_intento_en &lt;= ahora</code> con limite. <code>MarcarFallo</code> incrementa intentos, guarda el error y calcula el backoff en SQL: <code>power(2, intentos + 1) * 15</code> segundos con tope de 600; al llegar al maximo pasa a <code>fallida</code>. <code>MarcarOmitida</code> cierra avisos que ya no tienen sentido.</td></tr>
+    <tr><td><strong>TelegramCanal</strong></td><td>ICanalMensajeria</td><td>Habla con <code>api.telegram.org</code> por HTTP con <code>HttpClient</code> y Newtonsoft.Json. <code>ConectarAsync</code> llama <code>getMe</code>; <code>RecibirAsync</code> hace <code>getUpdates</code> con <code>offset</code> en memoria, <code>timeout=30</code> y solo mensajes; <code>EnviarAsync</code> manda <code>sendMessage</code> y construye el teclado inspeccionando el texto de la respuesta.</td></tr>
+    <tr><td><strong>PedidoRepositorio</strong></td><td>IPedidoRepositorio</td><td>Version legacy: pedidos en <code>pedidos.txt</code>, campos separados por barra vertical; genera el id como maximo mas uno. La fabrica ya no lo usa.</td></tr>
+    <tr><td><strong>ClienteRepositorio</strong></td><td>IClienteRepositorio</td><td>Version legacy: clientes en <code>chats.txt</code> con formato <code>ChatId|Nombre</code>.</td></tr>
+    <tr><td><strong>FormatoArchivo</strong></td><td>Helper interno</td><td>Reglas de los archivos planos: separador, ruta en la carpeta del ejecutable y limpieza de saltos de linea.</td></tr>
+  </tbody>
+</table>
+
+<h2>5.2 Detalle de la cola de notificaciones</h2>
+<p>La cola es la pieza que garantiza que un aviso no se pierda. El flujo interno de estados es:</p>
+<pre><code>pendiente --&gt; enviada     (Telegram respondio OK)
+pendiente --&gt; pendiente   (fallo, se reprograma con backoff)
+pendiente --&gt; fallida     (se agotaron los 6 intentos)
+pendiente --&gt; omitida     (el pedido ya no esta activo)</code></pre>
+<p>La idempotencia se apoya en el indice unico <code>(pedido_id, tipo)</code>: aunque el notificador encolone el mismo aviso dos veces, la segunda insercion no hace nada y <code>Encolar</code> devuelve <code>false</code>.</p>
+
+<h2>5.3 Comunicacion con Telegram</h2>
+<p><code>TelegramCanal</code> no usa la libreria <code>Telegram.Bot</code> para deserializar, aunque el paquete este referenciado. Usa <code>HttpClient</code> y <code>JObject</code>/<code>JArray</code> de Newtonsoft para evitar que un cambio en las propiedades que Telegram agrega rompa la conexion.</p>
+<pre><code>ConectarAsync  -&gt; GET  https://api.telegram.org/bot{token}/getMe
+RecibirAsync   -&gt; GET  https://api.telegram.org/bot{token}/getUpdates?offset=...&amp;timeout=30
+EnviarAsync    -&gt; POST https://api.telegram.org/bot{token}/sendMessage
+                 (form-urlencoded: chat_id, text, reply_markup)</code></pre>
+<p>El teclado se arma segun el texto: si el mensaje empieza por <code>&iquest;Deseas cancelar un solo pedido</code>, muestra los botones de cancelacion; si empieza por <code>Escribe el numero del pedido</code>, muestra un boton por cada <code>#id</code>; en cualquier otro caso, muestra el menu habitual.</p>
+
+<!-- ============================ 6. LOGICA ============================ -->
+<h1 id="s6" class="page">6. Capa Logica: reglas y orquestacion</h1>
+<p><strong>Responsabilidad:</strong> decidir que se hace (validar, calcular, cambiar estados, encolar avisos) y coordinar a las clases. En sus constructores usa los contratos de <code>Entidades</code>; la fabrica concreta si conoce <code>Datos</code>.</p>
+
+<h2>6.1 Servicios y coordinadores</h2>
+<table>
+  <thead><tr><th style="width:24%">Clase</th><th>Que hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>RestauranteFabrica</strong></td><td>Composition root manual. <code>Crear()</code> ejecuta la migracion, instancia la bitacora, el menu, <code>PedidoServicio</code>, <code>ClienteServicio</code>, el repositorio de notificaciones y el canal. Arma el <code>ProcesadorMensajes</code> con los 12 comandos en un orden que importa: los especificos primero y <code>ComandoNoEntendido</code> al final. Crea receptor, notificador, bot y controlador, y envuelve cualquier fallo en <code>RestauranteException</code>.</td></tr>
+    <tr><td><strong>RestauranteControlador</strong></td><td>Fachada para la GUI. Expone <code>BotActivo</code>, <code>IniciarBotAsync</code>, <code>DetenerBot</code>, <code>ObtenerTodosPedidos</code>, <code>ObtenerPedidosPanel</code>, <code>MarcarListo</code> (exige bot activo y pedido pendiente) y <code>CancelarPedidoAsync</code> (cancela y, si el bot esta activo, encola el aviso al cliente). Tambien expone <code>Bitacora</code> e <code>Historial</code>. La UI no conoce nada mas.</td></tr>
+    <tr><td><strong>BotServicio</strong></td><td>Ciclo de vida del bot. <code>IniciarAsync</code> valida el token, conecta el canal, crea el <code>CancellationTokenSource</code> y lanza los dos bucles en segundo plano sin esperarlos. <code>Detener</code> cancela. <code>EnviarSeguroAsync</code> es un envio que solo registra errores y hoy no se usa.</td></tr>
+    <tr><td><strong>ReceptorMensajes</strong></td><td>Bucle de escucha. Recibe el lote de mensajes y, por cada uno, registra al cliente, registra en bitacora, pide la respuesta al procesador y la envia. Captura errores por mensaje para que uno malo no tumbe el bucle; ante error del canal espera 2 segundos y reintenta.</td></tr>
+    <tr><td><strong>ProcesadorMensajes</strong></td><td>Selecciona el comando: recorre la lista y usa el primero cuyo <code>Atiende(texto)</code> sea verdadero. Sin <code>if/else</code> por comando. Si ninguno atiende, lanza <code>InvalidOperationException</code>, lo que indicaria que falta registrar <code>ComandoNoEntendido</code>.</td></tr>
+    <tr><td><strong>PedidoServicio</strong></td><td>El corazon del estado. Mantiene una <code>List&lt;Pedido&gt;</code> en memoria cargada al inicio, protegida por un unico <code>lock</code>, y escribe en la base dentro del mismo candado. Ofrece consultas (<code>ObtenerTodos</code>, <code>ObtenerTotalGrupo</code>, <code>ObtenerPorId</code>, <code>ObtenerParaPanel</code>, <code>ObtenerPendientesDe</code>, <code>ObtenerPorAvisar</code>), cambios de estado (<code>MarcarListo</code>, <code>MarcarNotificado</code>, <code>CancelarPendiente</code>, <code>CancelarPendientesDe</code>, <code>CancelarPendienteDeCliente</code>) y el carrito por chat (<code>PrepararSeleccion</code>, <code>ObtenerSelecciones</code>, <code>LimpiarSeleccion</code>, <code>ConfirmarSeleccion</code>). <code>ConfirmarSeleccion</code> crea todos los pedidos con un <code>grupo_id</code> comun y limpia el carrito.</td></tr>
+    <tr><td><strong>ClienteServicio</strong></td><td>Cache de clientes con candado. <code>RegistrarSiEsNuevo</code>: si el chat no existe, inserta primero en la base y despues en la cache, porque <code>pedidos.chat_id</code> tiene llave foranea contra <code>clientes</code>.</td></tr>
+    <tr><td><strong>MenuRestaurante</strong></td><td>Catalogo en memoria. <code>DesdeRepositorio</code> carga los platos y falla con mensaje claro si esta vacio. <code>Existe</code> y <code>Buscar</code> comparan la opcion sin distinguir mayusculas. <code>PorDefecto</code> es un menu de ejemplo sin uso actual.</td></tr>
+    <tr><td><strong>NotificadorPedidos</strong></td><td>Bucle de avisos cada 2 segundos. <code>EncolarAvisosVencidos</code> pide los pedidos que ya cumplieron su hora y los encola. <code>EnviarPendientesAsync</code> toma hasta 20 avisos, omite los de pedidos cancelados, envia por el canal, marca enviada y marca notificado al pedido; si falla, registra el fallo con backoff y maximo 6 intentos.</td></tr>
+    <tr><td><strong>HistorialServicio</strong></td><td>Consulta de pedidos para las ventanas: filtra por nombre de cliente y estado, ordena del mas reciente al mas antiguo. <code>ObtenerResumen</code> existe pero no se usa.</td></tr>
+    <tr><td><strong>ResumenHistorial</strong></td><td>Calcula estadisticas de una coleccion: total, en preparacion, listos, cancelados, clientes distintos y plato mas pedido (los dos ultimos solo con pedidos no cancelados).</td></tr>
+    <tr><td><strong>MensajesBot</strong></td><td>Fabrica pura de textos: bienvenida, menu, no entendido, resumen previo, opciones de cancelacion, lista de pedidos a cancelar, pedidos registrados, estado, pedido listo y cancelado por el restaurante. Cambiar la redaccion es tocar solo esta clase.</td></tr>
+    <tr><td><strong>Bitacora</strong></td><td>Registro de eventos. <code>Registrar(mensaje)</code> dispara el evento <code>Registrada</code>; la GUI se suscribe para mostrarlo.</td></tr>
+    <tr><td><strong>Espera</strong></td><td><code>PorAsync(ms, cancelacion)</code>: espera cancelable que devuelve <code>false</code> si se cancelo. Evita repetir <code>try/catch</code> en los bucles.</td></tr>
+    <tr><td><strong>RestauranteException</strong></td><td>Excepcion de negocio cuyo mensaje es apto para mostrar al usuario. La UI la distingue de los errores tecnicos.</td></tr>
+  </tbody>
+</table>
+
+<h2>6.2 Comandos del bot</h2>
+<table>
+  <thead><tr><th style="width:27%">Clase</th><th style="width:29%">Se activa con</th><th>Que hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>IComandoBot</strong></td><td>Contrato</td><td><code>Atiende(texto)</code> sin efectos secundarios y <code>Ejecutar(mensaje)</code> que siempre devuelve texto.</td></tr>
+    <tr><td><strong>ComandoConPrefijo</strong></td><td>Base abstracta</td><td>Para comandos que empiezan por palabra (<code>/start</code>, <code>/menu</code>, <code>/estado</code>, <code>/cancelar</code>). Tambien reconoce los botones equivalentes; por eso tiene condicionales por prefijo.</td></tr>
+    <tr><td><strong>ComandoInicio</strong></td><td><code>/start</code></td><td>Bienvenida y menu.</td></tr>
+    <tr><td><strong>ComandoMenu</strong></td><td><code>/menu</code>, boton Menu, boton Volver al menu</td><td>Devuelve el menu.</td></tr>
+    <tr><td><strong>ComandoNoEntendido</strong></td><td>Cualquier texto</td><td>Respuesta por defecto y menu. Debe ir ultimo porque siempre atiende.</td></tr>
+    <tr><td><strong>ComandoPedirPlato</strong></td><td>A, B, C o D si existen en el menu</td><td>Busca el plato, lo agrega al carrito del chat y responde con el resumen y el total. No registra el pedido todavia.</td></tr>
+    <tr><td><strong>ComandoResumen</strong></td><td>Boton Resumen</td><td>Muestra el carrito actual o avisa que no hay seleccion.</td></tr>
+    <tr><td><strong>ComandoConfirmar</strong></td><td>Boton Confirmar pedido, <code>/confirmar</code></td><td>Crea todos los pedidos del carrito con un <code>grupo_id</code> comun y responde con IDs, precios y total.</td></tr>
+    <tr><td><strong>ComandoCancelarSeleccion</strong></td><td>Boton Cancelar seleccion</td><td>Vacia el carrito sin crear pedidos.</td></tr>
+    <tr><td><strong>ComandoEstado</strong></td><td><code>/estado</code>, boton Seguimiento</td><td>Lista los pedidos pendientes del chat con minutos restantes.</td></tr>
+    <tr><td><strong>ComandoCancelar</strong></td><td><code>/cancelar</code>, boton Cancelar pedido</td><td>Muestra las opciones: cancelar uno o todos.</td></tr>
+    <tr><td><strong>ComandoCancelarUno</strong></td><td>Boton Cancelar uno</td><td>Lista los pedidos pendientes con <code>#id</code> para que el cliente elija.</td></tr>
+    <tr><td><strong>ComandoCancelarPorId</strong></td><td>Texto <code>#12</code></td><td>Cancela solo si el pedido es de ese chat y esta pendiente; responde con el total actualizado de la compra.</td></tr>
+    <tr><td><strong>ComandoCancelarTodos</strong></td><td>Boton Cancelar todos</td><td>Cancela todos los pendientes del chat e informa cuantos.</td></tr>
+  </tbody>
+</table>
+
+<h2>6.3 Orden de registro de comandos</h2>
+<p>El orden en <code>RestauranteFabrica</code> es funcional y no decorativo: <code>ProcesadorMensajes</code> usa el primer comando que atienda. Por eso <code>ComandoNoEntendido</code> va al final y los comandos de cancelacion por ID y de seleccion van antes que los genericos.</p>
+<pre><code>1. ComandoConfirmar
+2. ComandoResumen
+3. ComandoCancelarSeleccion
+4. ComandoCancelarUno
+5. ComandoCancelarTodos
+6. ComandoCancelarPorId
+7. ComandoPedirPlato
+8. ComandoInicio
+9. ComandoMenu
+10. ComandoEstado
+11. ComandoCancelar
+12. ComandoNoEntendido</code></pre>
+
+<!-- ============================ 7. PRESENTACION ============================ -->
+<h1 id="s7" class="page">7. Capa BotTelegram: presentacion</h1>
+<p><strong>Responsabilidad:</strong> mostrar informacion y capturar las acciones del operador. No deberia contener reglas de negocio. Habla con <code>RestauranteControlador</code> y con tipos de <code>Entidades</code> para pintar.</p>
+
+<h2>7.1 Clases de la interfaz</h2>
+<table>
+  <thead><tr><th style="width:20%">Clase</th><th>Que hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Program</strong></td><td>Punto de entrada. Crea el controlador con <code>RestauranteFabrica.Crear()</code>; si falla, muestra el mensaje y no abre la app; si no, ejecuta <code>Principal</code>.</td></tr>
+    <tr><td><strong>Principal</strong></td><td>Ventana principal. Construye la interfaz por codigo: encabezado y estado del bot, token enmascarado, iniciar y detener, busqueda, filtro por estado, tabla de pedidos, panel de detalle, resumen del dia, botones de accion y registro plegable. Un <code>Timer</code> de 1 segundo refresca la tabla y cada 5 el resumen. Se suscribe a <code>Bitacora.Registrada</code> y marshalea al hilo de UI con <code>InvokeRequired</code>. Al cerrar detiene el timer, se desuscribe y detiene el bot.</td></tr>
+    <tr><td><strong>FormHistorial</strong></td><td>Historial y estadisticas. Filtros por cliente, estado y rango de fechas; recarga automatica cada 5 segundos; tabla con grupo, precio, minutos y estado; tarjetas calculadas con <code>ResumenHistorial</code>. Solo lee.</td></tr>
+    <tr><td><strong>FormVentas</strong></td><td>Reporte de ventas. Rango de fechas, tarjetas de ingresos, compras, platos, mas vendido y promedio; tres graficos GDI+ (barras por plato, torta de participacion, linea diaria) y tabla agrupada por <code>grupo_id</code> con los cancelados tachados. Aqui si hay calculos de negocio en la vista, lo que es una desviacion de la arquitectura.</td></tr>
+    <tr><td><strong>Textos</strong></td><td>Constantes y <code>DeEstado(pedido)</code> para mostrar En preparacion, Listo (avisado) o Cancelado en las tablas.</td></tr>
+    <tr><td><strong>Tema</strong></td><td>Paleta y helpers visuales compartidos (colores, fuentes, estilos de botones y grid). Actualmente no se referencia desde ninguna otra clase: quedo como codigo muerto.</td></tr>
+  </tbody>
+</table>
+
+<h2>7.2 Flujo interno del panel</h2>
+<pre><code>Timer cada 1 s
+ |
+ +-- controlador.ObtenerPedidosPanel()
+ |     +-- PedidoServicio.ObtenerParaPanel()
+ |           no cancelados; pendientes primero; luego por hora_listo
+ +-- filtro por texto (cliente o plato)
+ +-- filtro por estado (Todos / En preparacion / Listo)
+ +-- repintar filas y detalle
+ |
+ +-- cada 5 s: ResumenHistorial de los pedidos de HOY</code></pre>
+<p>La tabla se actualiza sin reconstruir filas cuando los IDs no cambiaron, para evitar parpadeo. El detalle muestra cliente, plato, hora, tiempo de preparacion y estado; los botones se habilitan segun el estado del pedido y si el bot esta activo.</p>
+
+<!-- ============================ 8. BASE DE DATOS ============================ -->
+<h1 id="s8" class="page">8. Capa de base de datos</h1>
+<p>No es codigo C#, pero define el contrato de persistencia y las garantias que el codigo asume.</p>
+
+<h2>8.1 Tablas</h2>
+<table>
+  <thead><tr><th style="width:19%">Tabla</th><th>Contenido y reglas</th></tr></thead>
+  <tbody>
+    <tr><td><strong>clientes</strong></td><td><code>chat_id</code> como clave primaria, <code>nombre</code>, <code>creado_en</code> y <code>actualizado_en</code>. El chat puede ser negativo en grupos.</td></tr>
+    <tr><td><strong>platos</strong></td><td><code>opcion</code> como clave primaria, <code>nombre</code> unico, <code>minutos &gt; 0</code>, <code>precio &gt;= 0</code>, <code>activo</code> y <code>orden</code>. Los platos inactivos se conservan por el historial.</td></tr>
+    <tr><td><strong>pedidos</strong></td><td><code>id</code> identity, <code>chat_id</code> con llave foranea a clientes, copias de <code>cliente_nombre</code> y <code>plato_nombre</code>, <code>precio_unitario</code>, <code>grupo_id</code>, horas, <code>notificado_en</code>, <code>cancelado_en</code> y la columna generada <code>estado</code>. Nunca se borran: se marcan.</td></tr>
+    <tr><td><strong>notificaciones</strong></td><td>Bandeja de salida: <code>pedido_id</code> con borrado en cascada, <code>tipo</code> limitado a <code>pedido_listo</code> o <code>pedido_cancelado</code>, <code>texto</code>, <code>estado</code>, <code>intentos</code>, <code>ultimo_error</code>, <code>proximo_intento_en</code> y marcas de tiempo.</td></tr>
+  </tbody>
+</table>
+
+<h2>8.2 Garantias del esquema</h2>
+<ul>
+  <li><strong>Columna generada <code>estado</code></strong>: cancelado tiene prioridad sobre listo; en otro caso, en preparacion.</li>
+  <li><strong>Restriccion <code>pedidos_no_doble_estado</code></strong>: no puede estar notificado y cancelado a la vez.</li>
+  <li><strong>Indice unico <code>(pedido_id, tipo)</code></strong>: hace idempotente el encolado de avisos.</li>
+  <li><strong>Indices parciales</strong>: para el panel (<code>hora_listo</code> de pendientes), para <code>/estado</code> (<code>chat_id</code> de pendientes), para historial (<code>hora_pedido DESC</code>) y para la cola (<code>proximo_intento_en</code> de pendientes).</li>
+  <li><strong>Convencion de fechas</strong>: <code>timestamp</code> sin zona con hora local del restaurante. La aplicacion envia <code>DateTime.Now</code> y la base no usa <code>now()</code>, porque el servidor puede estar en UTC y desfasar los avisos.</li>
+</ul>
+
+<h2>8.3 Scripts</h2>
+<table>
+  <thead><tr><th style="width:34%">Archivo</th><th>Que hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>01_esquema.sql</strong></td><td>Crea las cuatro tablas, la columna generada, la restriccion de estado, los indices y el indice opcional <code>pg_trgm</code>. Es idempotente.</td></tr>
+    <tr><td><strong>02_menu.sql</strong></td><td>Menu inicial idempotente.</td></tr>
+    <tr><td><strong>03_migracion_txt.sql</strong></td><td>Importa <code>chats.txt</code> y <code>pedidos.txt</code> al esquema nuevo.</td></tr>
+    <tr><td><strong>04_rollback.sql</strong></td><td>Borra todo; solo para desarrollo.</td></tr>
+    <tr><td><strong>05_consultas.sql</strong></td><td>Consultas de apoyo y limpieza.</td></tr>
+    <tr><td><strong>06_migracion_precios_grupos.sql</strong></td><td>Migracion especifica de precios y <code>grupo_id</code>, complementaria a <code>MigracionPostgres</code>.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 9. RECORRIDOS ============================ -->
+<h1 id="s9" class="page">9. Recorridos por operacion</h1>
+<p>Esta seccion muestra como se conectan las capas en las operaciones mas frecuentes.</p>
+
+<table>
+  <thead><tr><th style="width:22%">Operacion</th><th>Recorrido de clases y capas</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Un cliente pide un plato</strong></td><td><code>TelegramCanal.RecibirAsync</code> (Datos) &rarr; <code>ReceptorMensajes.AtenderAsync</code> (Logica) &rarr; <code>ClienteServicio.RegistrarSiEsNuevo</code> &rarr; <code>ProcesadorMensajes</code> &rarr; <code>ComandoPedirPlato</code> &rarr; <code>MenuRestaurante.Buscar</code> + <code>PedidoServicio.PrepararSeleccion</code> &rarr; <code>MensajesBot.ResumenPrevio</code> &rarr; <code>TelegramCanal.EnviarAsync</code>.</td></tr>
+    <tr><td><strong>El cliente confirma</strong></td><td><code>TelegramCanal</code> &rarr; <code>ReceptorMensajes</code> &rarr; <code>ProcesadorMensajes</code> &rarr; <code>ComandoConfirmar</code> &rarr; <code>PedidoServicio.ConfirmarSeleccion</code> &rarr; <code>PedidoRepositorioPostgres.Insertar</code> &rarr; <code>MensajesBot.PedidosRegistrados</code> &rarr; <code>TelegramCanal</code>.</td></tr>
+    <tr><td><strong>Se cumple el tiempo de un pedido</strong></td><td><code>NotificadorPedidos.EncolarAvisosVencidos</code> &rarr; <code>PedidoServicio.ObtenerPorAvisar</code> &rarr; <code>NotificacionRepositorioPostgres.Encolar</code> &rarr; <code>NotificadorPedidos.EnviarPendientesAsync</code> &rarr; <code>TelegramCanal.EnviarAsync</code> &rarr; <code>MarcarEnviada</code> + <code>PedidoServicio.MarcarNotificado</code> &rarr; <code>PedidoRepositorioPostgres.Actualizar</code>.</td></tr>
+    <tr><td><strong>El operador marca listo</strong></td><td><code>Principal.BtnListo_Click</code> &rarr; <code>RestauranteControlador.MarcarListo</code> &rarr; <code>BotServicio.Activo</code> + <code>PedidoServicio.MarcarListo</code> &rarr; <code>PedidoRepositorioPostgres.Actualizar</code>. Luego el notificador lo detecta en 2 segundos o menos.</td></tr>
+    <tr><td><strong>El operador cancela</strong></td><td><code>Principal.BtnCancelar_Click</code> &rarr; <code>RestauranteControlador.CancelarPedidoAsync</code> &rarr; <code>PedidoServicio.CancelarPendiente</code> &rarr; <code>PedidoRepositorioPostgres.Actualizar</code> &rarr; si el bot esta activo, <code>NotificacionRepositorioPostgres.Encolar("pedido_cancelado")</code>.</td></tr>
+    <tr><td><strong>El cliente consulta estado</strong></td><td><code>ProcesadorMensajes</code> &rarr; <code>ComandoEstado</code> &rarr; <code>PedidoServicio.ObtenerPendientesDe(chatId)</code> &rarr; <code>MensajesBot.Estado</code> &rarr; <code>TelegramCanal.EnviarAsync</code>.</td></tr>
+    <tr><td><strong>El cliente cancela un pedido</strong></td><td><code>ProcesadorMensajes</code> &rarr; <code>ComandoCancelarPorId</code> &rarr; <code>PedidoServicio.CancelarPendienteDeCliente(chatId, id)</code> &rarr; <code>PedidoRepositorioPostgres.Actualizar</code> &rarr; <code>PedidoServicio.ObtenerTotalGrupo</code> &rarr; respuesta.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 10. LOGICA DE NEGOCIO ============================ -->
+<h1 id="s10" class="page">10. Logica de negocio y reglas</h1>
+
+<h2>10.1 Reglas que el sistema hace cumplir</h2>
+<ul>
+  <li><strong>Un pedido no se cancela si ya fue avisado</strong>: la guarda esta en <code>Pedido.MarcarComoCancelado</code>; el servicio devuelve <code>null</code> si no encuentra un pedido pendiente.</li>
+  <li><strong>Un pedido cancelado no pasa a notificado</strong>: la guarda esta en <code>Pedido.MarcarComoNotificado</code>; la base lo refuerza con la restriccion de estado.</li>
+  <li><strong>Solo se cancela lo propio</strong>: <code>CancelarPendienteDeCliente</code> filtra por <code>Id</code>, <code>ChatId</code> y <code>EstaPendiente</code>.</li>
+  <li><strong>No hay doble aviso</strong>: el indice unico <code>(pedido_id, tipo)</code> y el chequeo de estado hacen idempotente la cola.</li>
+  <li><strong>El historial es inmutable</strong>: se copian nombre de cliente, nombre de plato, minutos y precio al momento del pedido.</li>
+  <li><strong>La compra se agrupa</strong>: todos los platos confirmados juntos comparten <code>grupo_id</code>, lo que permite totales por compra y reportes.</li>
+  <li><strong>El menu se administra sin recompilar</strong>: la tabla <code>platos</code> es la fuente y solo se cargan los activos.</li>
+  <li><strong>Los avisos sobreviven a fallos</strong>: la cola esta en la base, no en memoria.</li>
+</ul>
+
+<h2>10.2 Decisiones de diseno relevantes</h2>
+<table>
+  <thead><tr><th style="width:27%">Decision</th><th>Motivo y consecuencia</th></tr></thead>
+  <tbody>
+    <tr><td>Cache en memoria con candado</td><td>Evita consultar la base en cada refresco del panel. El costo es que toda la escritura pasa por un solo candado y que la cache crece sin limite.</td></tr>
+    <tr><td>Hora local sin zona</td><td>La app envia <code>DateTime.Now</code>; la base no usa <code>now()</code>. Evita desfases cuando el servidor esta en UTC, pero exige que la app corra en la zona del restaurante.</td></tr>
+    <tr><td>Texto del aviso armado antes de encolar</td><td>Un reintento no depende del estado actual del pedido. Si el pedido cambia, el aviso ya guardado sigue siendo coherente.</td></tr>
+    <tr><td>Reintentos con backoff exponencial</td><td>Evita saturar Telegram cuando falla. La espera se calcula en SQL y el maximo es de 6 intentos.</td></tr>
+    <tr><td>Polling con offset en memoria</td><td>No requiere webhook ni servidor publico. Al reiniciar, el offset vuelve a cero y Telegram puede reenviar mensajes recientes.</td></tr>
+  </tbody>
+</table>
+
+<h2>10.3 Riesgos y puntos debiles observados</h2>
+<div class="warn">
+  <p><strong>Credenciales en el repositorio.</strong> <code>BotTelegram/App.config</code> contiene la cadena de conexion a PostgreSQL con usuario y contrasena en texto plano. Deberia moverse a una variable de entorno o a un secreto, y rotarse la contrasena.</p>
+</div>
+<ul>
+  <li><strong>Carrito volatil</strong>: se pierde al reiniciar la aplicacion.</li>
+  <li><strong>Cache sin limite</strong>: todos los pedidos se cargan al inicio y nunca se depuran; con el tiempo crece indefinidamente.</li>
+  <li><strong>Una sola instancia</strong>: dos instancias de la app mantendrian caches distintas y no hay sincronizacion ni bloqueo distribuido.</li>
+  <li><strong><code>lock</code> sobre entrada/salida</strong>: la UI puede congelarse si la base tarda, porque el timer espera el mismo candado que una escritura.</li>
+  <li><strong>Logica de negocio en la vista</strong>: <code>FormVentas</code> calcula ingresos, agrupaciones y rankings.</li>
+  <li><strong>Acoplamiento fragil en el teclado</strong>: <code>TelegramCanal</code> decide los botones segun el texto exacto de la respuesta; cambiar una frase en <code>MensajesBot</code> rompe los botones.</li>
+  <li><strong>Migracion al arrancar</strong>: un <code>ALTER</code> fallido impide abrir la aplicacion; convendria separar el despliegue del esquema.</li>
+  <li><strong>Aviso de cancelacion condicionado</strong>: si se cancela con el bot detenido, el cliente nunca se entera.</li>
+  <li><strong>Polling sin offset persistido</strong>: posibilidad de reprocesar mensajes tras un reinicio.</li>
+</ul>
+
+<h2>10.4 Concurrencia</h2>
+<p>Hay al menos cuatro hilos o contextos de ejecucion:</p>
+<ul>
+  <li>El hilo de UI de WinForms, con el <code>Timer</code> del panel y los clics.</li>
+  <li>El bucle de recepcion de mensajes.</li>
+  <li>El bucle del notificador.</li>
+  <li>Las continuaciones de las tareas asincronas del canal.</li>
+</ul>
+<p><code>PedidoServicio</code> y <code>ClienteServicio</code> protegen sus listas con <code>lock</code>. La bitacora puede emitir desde cualquier hilo, y <code>Principal.Log</code> usa <code>InvokeRequired</code> y <code>BeginInvoke</code> para volver al hilo de UI.</p>
+
+<!-- ============================ 11. SOLID ============================ -->
+<h1 id="s11" class="page">11. SOLID y GRASP</h1>
+<p>El proyecto aplica SOLID de forma consciente en varias partes, pero no de forma completa. Este es el detalle por principio.</p>
+
+<h2>11.1 Single Responsibility (SRP)</h2>
+<p><span class="tag">CUMPLE</span> <code>MenuRestaurante</code>, <code>MensajesBot</code>, <code>ResumenHistorial</code>, <code>Bitacora</code>, <code>ProcesadorMensajes</code>, cada comando y cada repositorio tienen una responsabilidad clara.</p>
+<p><span class="tag">VIOLA</span> <code>PedidoServicio</code> mezcla cache, persistencia, carrito de selecciones, totales de grupo y consultas. <code>RestauranteControlador</code> mezcla ciclo de vida del bot, pedidos y notificaciones. <code>Principal</code> concentra UI, filtrado, formateo y resumen. <code>FormVentas</code> contiene calculos de negocio. <code>TelegramCanal</code> mezcla transporte HTTP con construccion de teclados. <code>RestauranteFabrica</code> mezcla composicion, migracion y manejo de errores.</p>
+
+<h2>11.2 Open/Closed (OCP)</h2>
+<p><span class="tag">CUMPLE</span> Agregar un comando es crear una clase y registrarla; <code>ProcesadorMensajes</code> no cambia. Cambiar de persistencia es escribir otro repositorio. Agregar un plato es un <code>INSERT</code>.</p>
+<p><span class="tag">VIOLA</span> <code>ComandoConPrefijo.Atiende</code> tiene condicionales por <code>/menu</code>, <code>/estado</code> y <code>/cancelar</code>: un comando nuevo con boton obliga a tocar la clase base. <code>TelegramCanal.EnviarAsync</code> tiene la logica de teclados con <code>if/else</code> por texto. Un tipo de notificacion nuevo exige tocar el <code>CHECK</code> de la tabla, <code>TipoNotificacion</code> y el notificador.</p>
+
+<h2>11.3 Liskov (LSP)</h2>
+<p><span class="tag">CUMPLE</span> Los comandos respetan el contrato (sin efectos en <code>Atiende</code>, texto en <code>Ejecutar</code>). <code>ComandoNoEntendido</code> es un caso valido de la abstraccion. Los repositorios de archivo y PostgreSQL son intercambiables. No se debilitan precondiciones.</p>
+
+<h2>11.4 Interface Segregation (ISP)</h2>
+<p><span class="tag">CUMPLE</span> Interfaces pequenas y cohesivas: <code>IPlatoRepositorio</code> tiene un metodo, <code>IClienteRepositorio</code> dos, <code>INotificacionRepositorio</code> cinco todas de cola, <code>ICanalMensajeria</code> agrupa conectar, recibir y enviar como una sola responsabilidad de canal.</p>
+
+<h2>11.5 Dependency Inversion (DIP)</h2>
+<p><span class="tag">CUMPLE</span> Los contratos viven en <code>Entidades</code> (dominio), no en <code>Datos</code>. Los servicios reciben abstracciones por constructor. Hay inyeccion manual, sin service locator.</p>
+<p><span class="tag">VIOLA</span> <code>Logica.csproj</code> referencia <code>Datos.csproj</code> y <code>RestauranteFabrica</code> instancia clases concretas. La direccion correcta seria mover la composicion a <code>BotTelegram</code> o a un proyecto <code>Bootstrap</code>, de modo que <code>Logica</code> solo dependa de <code>Entidades</code>. Hoy <code>Logica</code> no compila sin <code>Datos</code>. Tambien <code>MigracionPostgres</code> (infraestructura) se invoca desde la fabrica de logica.</p>
+
+<h2>11.6 GRASP aplicado</h2>
+<table>
+  <thead><tr><th style="width:28%">Patron</th><th>Donde se ve</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Experto en Informacion</strong></td><td><code>Pedido</code> sabe sus tiempos, estados y filtros.</td></tr>
+    <tr><td><strong>Creador</strong></td><td><code>Pedido.Crear</code> y <code>RestauranteFabrica</code>.</td></tr>
+    <tr><td><strong>Controlador</strong></td><td><code>RestauranteControlador</code> como punto de entrada de la GUI.</td></tr>
+    <tr><td><strong>Polimorfismo</strong></td><td><code>IComandoBot</code> y <code>ProcesadorMensajes</code>.</td></tr>
+    <tr><td><strong>Fabricacion Pura</strong></td><td><code>MensajesBot</code>, <code>Bitacora</code>, <code>ResumenHistorial</code>, <code>Espera</code>.</td></tr>
+    <tr><td><strong>Bajo Acoplamiento / Alta Cohesion</strong></td><td>Mayormente logrado, con las excepciones de <code>PedidoServicio</code> y <code>FormVentas</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>11.7 Veredicto</h2>
+<p>El sistema no es un caso de &laquo;no usa SOLID&raquo;: lo aplica de forma real en comandos, repositorios y contratos. Los puntos mas flojos son la dependencia <code>Logica &rarr; Datos</code>, las responsabilidades multiples de <code>PedidoServicio</code> y <code>FormVentas</code>, y los condicionales de <code>ComandoConPrefijo</code> y <code>TelegramCanal</code> que obligan a modificar clases existentes.</p>
+
+<!-- ============================ 12. ASYNC ============================ -->
+<h1 id="s12" class="page">12. Task, async y await</h1>
+
+<h2>12.1 Respuesta corta</h2>
+<ul>
+  <li><strong><code>Task</code></strong> es la promesa de un trabajo que terminara despues. No es el resultado: es el recibo que permite saber cuando termino y, si fallo, con que error.</li>
+  <li><strong><code>Task&lt;T&gt;</code></strong> es lo mismo, pero al terminar entrega un valor de tipo <code>T</code>.</li>
+  <li><strong><code>async</code></strong> es un modificador de la implementacion que permite usar <code>await</code> dentro. No cambia el contrato ni significa que corra en otro hilo.</li>
+  <li><strong><code>await</code></strong> dice: si todavia no termino, suelta el hilo y continua cuando termine.</li>
+</ul>
+
+<h2>12.2 Que es un Task</h2>
+<p>La analogia del restaurante: pedir comida y recibir un numero de pedido es recibir un <code>Task</code>. El numero no es la comida, es la garantia de que llegara. Cuando llega, se consulta el resultado o se espera con <code>await</code>.</p>
+<table>
+  <thead><tr><th style="width:34%">Estado</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><code>WaitingForActivation</code></td><td>En curso o esperando a que arranque.</td></tr>
+    <tr><td><code>RanToCompletion</code></td><td>Termino bien.</td></tr>
+    <tr><td><code>Faulted</code></td><td>Termino con excepcion.</td></tr>
+    <tr><td><code>Canceled</code></td><td>Se cancelo.</td></tr>
+  </tbody>
+</table>
+<p>Diferencia clave entre las dos formas:</p>
+<pre><code>Task                 // termina, pero no entrega valor: "ya esta hecho"
+Task&lt;InformacionBot&gt; // termina y entrega un InformacionBot
+Task&lt;int&gt;            // termina y entrega un int</code></pre>
+
+<h2>12.3 La interfaz ICanalMensajeria</h2>
+<pre><code>Task&lt;InformacionBot&gt; ConectarAsync(string token, CancellationToken cancelacion);
+Task&lt;IReadOnlyList&lt;MensajeEntrante&gt;&gt; RecibirAsync(CancellationToken cancelacion);
+Task EnviarAsync(long chatId, string texto, CancellationToken cancelacion);</code></pre>
+<table>
+  <thead><tr><th style="width:42%">Firma</th><th>Traduccion</th></tr></thead>
+  <tbody>
+    <tr><td><code>Task&lt;InformacionBot&gt; ConectarAsync(...)</code></td><td>Llamame y te devuelvo un recibo; cuando termine, tendras un <code>InformacionBot</code> con nombre y usuario del bot.</td></tr>
+    <tr><td><code>Task&lt;IReadOnlyList&lt;MensajeEntrante&gt;&gt; RecibirAsync(...)</code></td><td>Cuando Telegram conteste, tendras la lista de mensajes nuevos.</td></tr>
+    <tr><td><code>Task EnviarAsync(...)</code></td><td>No entrego valor; solo avisame si se envio o si fallo.</td></tr>
+  </tbody>
+</table>
+<p>La interfaz no dice <code>async</code>. Es correcto: <code>async</code> es un detalle de como se implementa, no de que promete el contrato. La implementacion si lo usa:</p>
+<pre><code>// Datos/TelegramCanal.cs
+public async Task&lt;InformacionBot&gt; ConectarAsync(string token, CancellationToken cancelacion)
+{
+    JObject respuesta = await SolicitarGetMeAsync(tokenLimpio, cancelacion);
+    ...
+}</code></pre>
+
+<h2>12.4 Que hace async y que no hace</h2>
+<p><code>async</code> hace tres cosas:</p>
+<ol>
+  <li>Permite usar <code>await</code> dentro del metodo.</li>
+  <li>Le dice al compilador que transforme el metodo en una maquina de estados que guarda donde iba cuando se suspende.</li>
+  <li>Propaga el resultado o la excepcion a traves del <code>Task</code> que devuelve.</li>
+</ol>
+<p><code>async</code> <strong>no</strong> significa:</p>
+<ul>
+  <li>Que se ejecute en otro hilo. Un metodo <code>async</code> empieza en el hilo que lo llama, de forma sincrona, hasta el primer <code>await</code> que todavia no haya terminado.</li>
+  <li>Que cree un thread. La espera de red no consume un hilo: el sistema operativo avisa cuando hay respuesta y entonces se agenda la continuacion.</li>
+  <li>Que sea mas rapido. Es mas eficiente en recursos, porque libera el hilo mientras espera.</li>
+</ul>
+
+<h2>12.5 Que hace await exactamente</h2>
+<pre><code>// Logica/ReceptorMensajes.cs
+IReadOnlyList&lt;MensajeEntrante&gt; mensajes = await canal.RecibirAsync(cancelacion);</code></pre>
+<ol>
+  <li>Se llama <code>RecibirAsync</code>, que internamente hace <code>Http.GetAsync</code> a <code>getUpdates</code>.</li>
+  <li>Como la red tarda, <code>RecibirAsync</code> devuelve un <code>Task</code> incompleto casi de inmediato.</li>
+  <li><code>await</code> ve que no ha terminado y devuelve el control al llamador, liberando el hilo.</li>
+  <li>Cuando llega la respuesta HTTP, se ejecuta la continuacion: se parsea el JSON, se arma la lista y se completa el <code>Task</code>.</li>
+  <li>La continuacion de <code>ReceptorMensajes</code> se reanuda y sigue con el <code>foreach</code>.</li>
+</ol>
+<pre><code>// Bloqueante: el hilo se queda dormido esperando a Telegram
+var respuesta = cliente.GetAsync(url).Result;
+
+// Asincrono: el hilo queda libre mientras espera
+var respuesta = await cliente.GetAsync(url);</code></pre>
+<p>En una app de escritorio, bloquear el hilo de UI con <code>.Result</code> congelaria la ventana. Por eso todo el canal es <code>Task</code>.</p>
+
+<h2>12.6 Por que este proyecto necesita Task</h2>
+<ul>
+  <li><code>getUpdates</code> puede tardar hasta 30 segundos esperando mensajes.</li>
+  <li><code>sendMessage</code> espera la respuesta de Telegram.</li>
+  <li>El notificador espera 2 segundos entre revisiones con <code>Task.Delay</code>.</li>
+</ul>
+<p>Si esas esperas fueran bloqueantes, la ventana de WinForms quedaria congelada, el bucle receptor no podria atender mensajes mientras envia otro y habria un hilo dormido por cada espera. Con <code>Task</code>, el hilo de UI sigue libre y los dos bucles corren en paralelo sin bloquearse.</p>
+
+<h2>12.7 CancellationToken</h2>
+<p>Las tres firmas reciben un <code>CancellationToken</code>. Es la forma cooperativa de cancelar:</p>
+<pre><code>// NotificadorPedidos.cs
+await Task.Delay(IntervaloRevisionMs, cancelacion);</code></pre>
+<ul>
+  <li>Si el usuario pulsa Detener, <code>BotServicio.Detener()</code> hace <code>cancelacion.Cancel()</code>.</li>
+  <li>El <code>Task.Delay</code> lanza <code>OperationCanceledException</code> inmediatamente.</li>
+  <li>El bucle lo captura y sale limpiamente con <code>break</code>.</li>
+</ul>
+<p>Lo mismo pasa con las llamadas HTTP: <code>Http.GetAsync(url, cancelacion)</code> aborta la peticion si se cancela. Sin el token, detener el bot tendria que esperar a que termine el <code>getUpdates</code> de 30 segundos.</p>
+
+<h2>12.8 Como se ve en el codigo completo</h2>
+<pre><code>// BotServicio.cs
+public async Task&lt;InformacionBot&gt; IniciarAsync(string token)
+{
+    ...
+    bot = await canal.ConectarAsync(token.Trim(), CancellationToken.None);
+    ...
+    _ = Task.Run(() =&gt; receptor.EjecutarAsync(senal));
+    _ = Task.Run(() =&gt; notificador.EjecutarAsync(senal));
+    return bot;
+}</code></pre>
+<ul>
+  <li><code>await canal.ConectarAsync(...)</code>: espera el <code>getMe</code> sin bloquear.</li>
+  <li><code>Task.Run(...)</code>: lanza los dos bucles infinitos en segundo plano. No se hace <code>await</code> porque nunca terminan; si se esperaran, <code>IniciarAsync</code> no regresaria jamas.</li>
+  <li><code>_ =</code>: descarta explicitamente el <code>Task</code> para indicar que no se va a esperar.</li>
+</ul>
+<pre><code>// ReceptorMensajes.cs
+IReadOnlyList&lt;MensajeEntrante&gt; mensajes = await canal.RecibirAsync(cancelacion);
+
+foreach (MensajeEntrante mensaje in mensajes)
+    await AtenderAsync(mensaje, cancelacion);
+
+string respuesta = procesador.Procesar(mensaje);
+await canal.EnviarAsync(mensaje.ChatId, respuesta, cancelacion);</code></pre>
+<pre><code>// Espera.cs
+public static async Task&lt;bool&gt; PorAsync(int milisegundos, CancellationToken cancelacion)
+{
+    try
+    {
+        await Task.Delay(milisegundos, cancelacion);
+        return true;
+    }
+    catch (OperationCanceledException)
+    {
+        return false;
+    }
+}</code></pre>
+
+<h2>12.9 Detalles finos y riesgos reales</h2>
+<h3>a) async no crea hilos, pero Task.Run si usa el pool</h3>
+<p><code>Task.Run</code> toma un hilo del thread pool. En <code>BotServicio</code> se usa para arrancar los bucles; es aceptable, aunque tambien se podria llamar <code>receptor.EjecutarAsync(senal)</code> sin <code>Task.Run</code>, porque el metodo es asincrono y libera el hilo en el primer <code>await</code>.</p>
+
+<h3>b) Excepciones dentro de un Task</h3>
+<p>Una excepcion no desaparece: se guarda dentro del <code>Task</code> y se relanza cuando se hace <code>await</code>. Si nunca se hace <code>await</code>, queda como excepcion no observada. En este proyecto los dos bucles capturan sus errores, asi que el <code>_ = Task.Run(...)</code> es razonablemente seguro; pero si un error fatal escapara, nadie lo veria.</p>
+
+<h3>c) async void</h3>
+<pre><code>// Principal.cs
+private async void BtnIniciar_Click(object sender, EventArgs e)</code></pre>
+<p><code>async void</code> solo se usa en manejadores de eventos. El problema es que las excepciones no se pueden capturar con <code>await</code>: suben al contexto de UI y pueden cerrar la aplicacion. Aqui solo se captura <code>RestauranteException</code>; cualquier otra excepcion inesperada seria un riesgo.</p>
+
+<h3>d) La base de datos NO es asincrona</h3>
+<p>Este es el punto mas importante para entender el alcance real de <code>Task</code> en el sistema:</p>
+<ul>
+  <li>Telegram y las esperas son asincronos (<code>Task</code>).</li>
+  <li>PostgreSQL es sincrono: los repositorios usan <code>ExecuteReader</code>, <code>ExecuteScalar</code> y <code>ExecuteNonQuery</code> bloqueantes.</li>
+  <li><code>PedidoServicio</code> envuelve todo en <code>lock</code>, y un <code>lock</code> no admite <code>await</code>.</li>
+</ul>
+<p>Consecuencia: si el operador pulsa Marcar como listo y la base tarda, el hilo de UI espera porque <code>RestauranteControlador.MarcarListo</code> llama a <code>PedidoServicio</code> de forma sincrona. Que el canal sea <code>Task</code> no arregla eso. Para hacerlo completamente asincrono habria que usar <code>Npgsql</code> async (<code>ExecuteNonQueryAsync</code>, etc.) y cambiar los servicios.</p>
+
+<h3>e) Task.CompletedTask</h3>
+<pre><code>// RestauranteControlador.cs
+public Task CancelarPedidoAsync(int idPedido)
+{
+    ...
+    return Task.CompletedTask;
+}</code></pre>
+<p>El metodo se declara <code>Task</code> porque su llamador lo espera con <code>await</code>, pero no tiene trabajo asincrono real: ya hizo todo de forma sincrona. Devolver <code>Task.CompletedTask</code> es la forma correcta de decir &laquo;ya termine, no hay nada que esperar&raquo;.</p>
+
+<h3>f) ConfigureAwait(false)</h3>
+<p>No se usa en la capa <code>Logica</code>. En WinForms, al hacer <code>await</code> se captura el contexto de UI y la continuacion vuelve al hilo de UI. Eso es comodo para actualizar controles, pero en codigo de libreria se recomienda <code>ConfigureAwait(false)</code> para no arrastrar el contexto. Aqui no hay deadlocks porque nunca se bloquea con <code>.Result</code> ni <code>.Wait()</code>.</p>
+
+<h2>12.10 Resumen mental</h2>
+<table>
+  <thead><tr><th style="width:24%">Concepto</th><th style="width:46%">Que es</th><th>Donde aparece</th></tr></thead>
+  <tbody>
+    <tr><td><code>Task</code></td><td>Contrato: esto terminara despues</td><td>Firma de <code>ICanalMensajeria</code></td></tr>
+    <tr><td><code>Task&lt;T&gt;</code></td><td>Terminara y dara un <code>T</code></td><td><code>Task&lt;InformacionBot&gt;</code>, <code>Task&lt;IReadOnlyList&lt;MensajeEntrante&gt;&gt;</code></td></tr>
+    <tr><td><code>async</code></td><td>Implementacion que permite <code>await</code></td><td><code>TelegramCanal</code>, <code>ReceptorMensajes</code>, <code>NotificadorPedidos</code></td></tr>
+    <tr><td><code>await</code></td><td>Suelta el hilo y retoma al completarse</td><td>Dentro de los metodos <code>async</code></td></tr>
+    <tr><td><code>CancellationToken</code></td><td>Asi me pides que pare</td><td>Las tres firmas del canal</td></tr>
+    <tr><td><code>Task.Run</code></td><td>Encolar trabajo en el thread pool</td><td>Arranque de los dos bucles en <code>BotServicio</code></td></tr>
+    <tr><td><code>async void</code></td><td>Solo para eventos; excepciones peligrosas</td><td><code>Principal.BtnIniciar_Click</code></td></tr>
+  </tbody>
+</table>
+<div class="ok">
+  <p><strong>Idea de una frase:</strong> <code>Task</code> es que prometo (contrato), <code>async</code> es como lo implemento, <code>await</code> es donde libero el hilo, y <code>CancellationToken</code> es como me detienes.</p>
+</div>
+
+<!-- ============================ 13. NO USADOS ============================ -->
+<h1 id="s13" class="page">13. Clases y metodos no utilizados</h1>
+<p>Existen en el codigo pero no participan del flujo actual. Conviene tenerlos identificados para no confundirlos con logica activa.</p>
+<table>
+  <thead><tr><th style="width:38%">Elemento</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td><code>PedidoRepositorio</code> y <code>ClienteRepositorio</code> (versiones .txt)</td><td>Reemplazados por PostgreSQL. La fabrica no los instancia.</td></tr>
+    <tr><td><code>FormatoArchivo</code></td><td>Helper de los repositorios legacy.</td></tr>
+    <tr><td><code>Tema</code></td><td>Helpers visuales sin ninguna referencia; las ventanas usan sus propios colores.</td></tr>
+    <tr><td><code>PedidoServicio.Registrar</code></td><td>Registro individual de un pedido; hoy se usa <code>ConfirmarSeleccion</code>.</td></tr>
+    <tr><td><code>PedidoServicio.ObtenerSeleccion</code></td><td>Devuelve el ultimo plato del carrito; no se invoca.</td></tr>
+    <tr><td><code>BotServicio.EnviarSeguroAsync</code></td><td>Envio tolerante a errores; no se invoca.</td></tr>
+    <tr><td><code>MenuRestaurante.PorDefecto</code></td><td>Menu de ejemplo para pruebas; no se usa en produccion.</td></tr>
+    <tr><td><code>HistorialServicio.ObtenerResumen</code></td><td>Las ventanas construyen <code>ResumenHistorial</code> directamente.</td></tr>
+    <tr><td><code>MensajesBot.CancelacionDelCliente</code></td><td>Texto alternativo de cancelacion; los comandos arman su propio texto.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 14. ANEXOS ============================ -->
+<h1 id="s14" class="page">14. Anexos</h1>
+
+<h2>14.1 Referencia rapida de comandos</h2>
+<table>
+  <thead><tr><th style="width:23%">El cliente escribe o pulsa</th><th style="width:26%">Comando</th><th>Respuesta</th></tr></thead>
+  <tbody>
+    <tr><td><code>/start</code></td><td>ComandoInicio</td><td>Bienvenida y menu.</td></tr>
+    <tr><td><code>/menu</code></td><td>ComandoMenu</td><td>Menu con opciones, minutos y precio.</td></tr>
+    <tr><td><code>A</code>, <code>B</code>, <code>C</code>, <code>D</code></td><td>ComandoPedirPlato</td><td>Resumen del carrito y total.</td></tr>
+    <tr><td>Boton Resumen</td><td>ComandoResumen</td><td>Resumen del carrito actual.</td></tr>
+    <tr><td>Boton Confirmar pedido o <code>/confirmar</code></td><td>ComandoConfirmar</td><td>Pedidos registrados con IDs y total.</td></tr>
+    <tr><td>Boton Cancelar seleccion</td><td>ComandoCancelarSeleccion</td><td>Carrito vaciado.</td></tr>
+    <tr><td><code>/estado</code> o boton Seguimiento</td><td>ComandoEstado</td><td>Pedidos pendientes y minutos restantes.</td></tr>
+    <tr><td><code>/cancelar</code> o boton Cancelar pedido</td><td>ComandoCancelar</td><td>Opciones de cancelacion.</td></tr>
+    <tr><td>Boton Cancelar uno</td><td>ComandoCancelarUno</td><td>Lista de pendientes con <code>#id</code>.</td></tr>
+    <tr><td><code>#12</code></td><td>ComandoCancelarPorId</td><td>Pedido cancelado y total actualizado.</td></tr>
+    <tr><td>Boton Cancelar todos</td><td>ComandoCancelarTodos</td><td>Cantidad de pedidos cancelados.</td></tr>
+    <tr><td>Cualquier otro texto</td><td>ComandoNoEntendido</td><td>Mensaje de no entendido y menu.</td></tr>
+  </tbody>
+</table>
+
+<h2>14.2 Mapa de archivos</h2>
+<table>
+  <thead><tr><th style="width:22%">Carpeta</th><th>Archivos principales</th></tr></thead>
+  <tbody>
+    <tr><td><code>Entidades/</code></td><td><code>Pedido.cs</code>, <code>Plato.cs</code>, <code>Cliente.cs</code>, <code>MensajeEntrante.cs</code>, <code>NotificacionPendiente.cs</code>, <code>InformacionBot.cs</code>, <code>FiltroEstado.cs</code>, <code>TipoNotificacion.cs</code>, <code>Contratos/*.cs</code></td></tr>
+    <tr><td><code>Datos/</code></td><td><code>ConexionPostgres.cs</code>, <code>SqlPostgres.cs</code>, <code>MigracionPostgres.cs</code>, <code>PedidoRepositorioPostgres.cs</code>, <code>PlatoRepositorioPostgres.cs</code>, <code>ClienteRepositorioPostgres.cs</code>, <code>NotificacionRepositorioPostgres.cs</code>, <code>TelegramCanal.cs</code>, repositorios legacy</td></tr>
+    <tr><td><code>Logica/</code></td><td><code>RestauranteFabrica.cs</code>, <code>RestauranteControlador.cs</code>, <code>BotServicio.cs</code>, <code>ReceptorMensajes.cs</code>, <code>ProcesadorMensajes.cs</code>, <code>PedidoServicio.cs</code>, <code>ClienteServicio.cs</code>, <code>MenuRestaurante.cs</code>, <code>NotificadorPedidos.cs</code>, <code>HistorialServicio.cs</code>, <code>ResumenHistorial.cs</code>, <code>MensajesBot.cs</code>, <code>Bitacora.cs</code>, <code>Espera.cs</code>, <code>RestauranteException.cs</code>, <code>Comandos/*.cs</code></td></tr>
+    <tr><td><code>BotTelegram/</code></td><td><code>Program.cs</code>, <code>Principal.cs</code>, <code>FormHistorial.cs</code>, <code>FormVentas.cs</code>, <code>Textos.cs</code>, <code>Tema.cs</code>, <code>App.config</code></td></tr>
+    <tr><td><code>db/</code></td><td><code>01_esquema.sql</code>, <code>02_menu.sql</code>, <code>03_migracion_txt.sql</code>, <code>04_rollback.sql</code>, <code>05_consultas.sql</code>, <code>06_migracion_precios_grupos.sql</code></td></tr>
+  </tbody>
+</table>
+
+<h2>14.3 Glosario</h2>
+<table>
+  <thead><tr><th style="width:26%">Termino</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Pedido</strong></td><td>Un plato solicitado por un cliente, con hora de pedido y hora estimada de entrega.</td></tr>
+    <tr><td><strong>Grupo de compra</strong></td><td>Conjunto de pedidos confirmados juntos; comparten <code>grupo_id</code>.</td></tr>
+    <tr><td><strong>Cola de notificaciones</strong></td><td>Tabla donde se guardan los avisos pendientes de enviar, con reintentos.</td></tr>
+    <tr><td><strong>Backoff exponencial</strong></td><td>Espera creciente entre reintentos: 30 s, 1, 2, 4, 8 minutos, con tope de 10.</td></tr>
+    <tr><td><strong>Idempotencia</strong></td><td>Repetir una operacion no cambia el resultado; aqui, encolar dos veces el mismo aviso no duplica.</td></tr>
+    <tr><td><strong>Composition root</strong></td><td>Lugar unico donde se construyen e inyectan las dependencias; aqui, <code>RestauranteFabrica</code>.</td></tr>
+    <tr><td><strong>Contrato</strong></td><td>Interfaz que define que se necesita, sin decir como se implementa.</td></tr>
+    <tr><td><strong>Long polling</strong></td><td>Tecnica donde el cliente mantiene abierta la peticion hasta que hay datos o vence el tiempo.</td></tr>
+  </tbody>
+</table>
+
+<h2>14.4 Recomendaciones de mejora</h2>
+<ol>
+  <li>Mover la composicion (<code>RestauranteFabrica</code>) fuera de <code>Logica</code> para romper la dependencia <code>Logica &rarr; Datos</code>.</li>
+  <li>Extraer de <code>PedidoServicio</code> un <code>CarritoServicio</code> y un <code>PedidoConsultaServicio</code>.</li>
+  <li>Mover los calculos de <code>FormVentas</code> a un <code>VentasServicio</code> en la capa de logica.</li>
+  <li>Persistir el carrito o avisar al cliente cuando se pierda por reinicio.</li>
+  <li>Hacer asincronos los repositorios con <code>Npgsql</code> async y evitar el <code>lock</code> durante la entrada/salida.</li>
+  <li>Sacar las credenciales de <code>App.config</code> a variables de entorno o secretos, y rotar la contrasena.</li>
+  <li>Separar la migracion de esquema del arranque de la aplicacion.</li>
+  <li>Persistir el <code>offset</code> de Telegram para no reprocesar mensajes.</li>
+  <li>Evitar que <code>TelegramCanal</code> dependa del texto exacto de los mensajes para armar los teclados.</li>
+</ol>
+
+<div class="footer-note">
+  Documento generado a partir del codigo fuente del proyecto BotTelegramRestaurante. Las rutas, nombres de clases y comportamientos descritos corresponden a la version revisada el 9 de diciembre de 2026.
+</div>
+
+</body>
+</html>
